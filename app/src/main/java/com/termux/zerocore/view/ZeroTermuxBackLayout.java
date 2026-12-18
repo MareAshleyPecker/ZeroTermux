@@ -87,7 +87,7 @@ public class ZeroTermuxBackLayout extends RelativeLayout {
             bottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
         }
 
-        // 与终端层一致：整体上移背景层，避免 X11 桌面顶到状态栏区域
+        // 背景层保持全屏，避免状态栏区域露出黑边；只给 X11 画面加内边距避开系统栏
         RelativeLayout.LayoutParams bgLp = (RelativeLayout.LayoutParams) mBackgroundRoot.getLayoutParams();
         if (bgLp == null) {
             bgLp = new RelativeLayout.LayoutParams(
@@ -95,11 +95,11 @@ public class ZeroTermuxBackLayout extends RelativeLayout {
                 RelativeLayout.LayoutParams.MATCH_PARENT
             );
         }
-        bgLp.topMargin = top;
-        bgLp.bottomMargin = bottom;
+        bgLp.topMargin = 0;
+        bgLp.bottomMargin = 0;
         mBackgroundRoot.setLayoutParams(bgLp);
 
-        x11_view.setPadding(0, 0, 0, 0);
+        x11_view.setPadding(0, top, 0, bottom);
         x11_view.setClipToPadding(true);
         mBackgroundRoot.requestLayout();
         requestLayout();

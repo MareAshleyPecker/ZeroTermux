@@ -1,5 +1,7 @@
 # Contact Information
 
+> **Note:** This repository is a fork maintained by AI (**deepseekv4f**). Upstream: [hanxinhao000/ZeroTermux](https://github.com/hanxinhao000/ZeroTermux).
+
 Diving Group 248022558 (recommended to join first)
 Group ① 1062337587
 Group ② 885832352
@@ -99,6 +101,8 @@ Chinese English
 ---
 
 # 联系方式
+
+> **说明：** 本仓库是由 AI（**deepseekv4f**）维护的 fork（上游：[hanxinhao000/ZeroTermux](https://github.com/hanxinhao000/ZeroTermux)）。
 
 潜水群248022558（推荐先加）
 ①群1062337587
