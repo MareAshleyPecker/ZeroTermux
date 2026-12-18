@@ -983,6 +983,8 @@
     <string name="zt_editor_word_wrap_summary">Ativa a quebra automática de linha no editor de texto integrado</string>
     <string name="zt_terminal_horizontal_scroll">Rolagem horizontal do terminal</string>
     <string name="zt_terminal_horizontal_scroll_summary">Permite deslizar horizontalmente no terminal para visualizar conteúdo mais largo que a tela</string>
+    <string name="zt_terminal_horizontal_width">Largura do terminal</string>
+    <string name="zt_terminal_horizontal_width_summary">Largura do terminal quando a rolagem horizontal está ativada, como múltiplo da largura da tela em retrato (1-10)</string>
     <string name="zt_terminal_lock_portrait">Fixar em retrato</string>
     <string name="zt_terminal_lock_portrait_summary">Mantém o terminal na orientação retrato</string>
     <string name="container_settings">Configurações do contêiner</string>

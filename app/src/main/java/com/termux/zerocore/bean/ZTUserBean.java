@@ -59,6 +59,8 @@ public class ZTUserBean {
     private boolean isEditorWordWrap = false;
     // 终端左右滑动
     private boolean isTerminalHorizontalScroll = true;
+    // 终端横向宽度（相对竖屏屏幕宽度的倍数）
+    private int terminalHorizontalWidthMultiple = 1;
     // 终端锁定竖屏
     private boolean isTerminalLockPortrait = false;
 
@@ -71,6 +73,14 @@ public class ZTUserBean {
 
     public void setTerminalHorizontalScroll(boolean terminalHorizontalScroll) {
         isTerminalHorizontalScroll = terminalHorizontalScroll;
+    }
+
+    public int getTerminalHorizontalWidthMultiple() {
+        return terminalHorizontalWidthMultiple;
+    }
+
+    public void setTerminalHorizontalWidthMultiple(int terminalHorizontalWidthMultiple) {
+        this.terminalHorizontalWidthMultiple = Math.max(1, Math.min(10, terminalHorizontalWidthMultiple));
     }
 
     public boolean isTerminalLockPortrait() {

@@ -90,10 +90,10 @@ public final class TerminalView extends View {
     int mLeftColumn;
     /** Whether the terminal is wider than the view and can be panned horizontally. */
     private boolean mHorizontalScrollEnabled = true;
-    /** Extra columns kept off-screen so long terminal lines can be panned into view. */
-    private static final int HORIZONTAL_SCROLL_EXTRA_COLUMNS = 40;
-    /** Minimum terminal width used when horizontal scrolling is enabled. */
-    private static final int HORIZONTAL_SCROLL_MIN_COLUMNS = 80;
+    /** Width of the terminal in horizontal-scroll mode, as a multiple of the visible screen columns. */
+    private int mHorizontalWidthMultiple = 1;
+    private static final int HORIZONTAL_WIDTH_MULTIPLE_MIN = 1;
+    private static final int HORIZONTAL_WIDTH_MULTIPLE_MAX = 10;
 
     /** If non-zero, this is the last unicode code point received if that was a combining character. */
     int mCombiningAccent;
@@ -544,7 +544,6 @@ public final class TerminalView extends View {
 
         mEmulator.clearScrollCounter();
 
-        ensureCursorVisibleHorizontally();
         invalidate();
         if (mAccessibilityEnabled) setContentDescription(getText());
     }
@@ -659,22 +658,6 @@ public final class TerminalView extends View {
         return Math.max(0, mEmulator.mColumns - getVisibleColumns());
     }
 
-    /** Keep the cursor inside the horizontal viewport after terminal output. */
-    private void ensureCursorVisibleHorizontally() {
-        if (!mHorizontalScrollEnabled || mEmulator == null || mRenderer == null || getWidth() <= 0) return;
-        if (isSelectingText()) return;
-        final int visibleColumns = getVisibleColumns();
-        final int cursorColumn = mEmulator.getCursorCol();
-        int newLeft = mLeftColumn;
-        if (cursorColumn < mLeftColumn) {
-            newLeft = Math.max(0, cursorColumn - 1);
-        } else if (cursorColumn >= mLeftColumn + visibleColumns) {
-            newLeft = cursorColumn - visibleColumns + 1;
-        }
-        newLeft = Math.max(0, Math.min(getMaxLeftColumn(), newLeft));
-        if (newLeft != mLeftColumn) mLeftColumn = newLeft;
-    }
-
     /** Enable or disable horizontal panning of a terminal wider than the view. */
     public void setHorizontalScrollEnabled(boolean enabled) {
         if (mHorizontalScrollEnabled == enabled) return;
@@ -687,6 +670,21 @@ public final class TerminalView extends View {
 
     public boolean isHorizontalScrollEnabled() {
         return mHorizontalScrollEnabled;
+    }
+
+    /** Set the terminal width as a multiple of the visible screen columns when horizontal scrolling is enabled. */
+    public void setHorizontalWidthMultiple(int multiple) {
+        int newMultiple = Math.max(HORIZONTAL_WIDTH_MULTIPLE_MIN, Math.min(HORIZONTAL_WIDTH_MULTIPLE_MAX, multiple));
+        if (mHorizontalWidthMultiple == newMultiple) return;
+        mHorizontalWidthMultiple = newMultiple;
+        int maxLeft = getMaxLeftColumn();
+        if (mLeftColumn > maxLeft) mLeftColumn = maxLeft;
+        updateSize();
+        invalidate();
+    }
+
+    public int getHorizontalWidthMultiple() {
+        return mHorizontalWidthMultiple;
     }
 
     public int getLeftColumn() {
@@ -1130,8 +1128,7 @@ public final class TerminalView extends View {
         int visibleColumns = Math.max(4, (int) (viewWidth / mRenderer.mFontWidth));
         int newColumns = visibleColumns;
         if (mHorizontalScrollEnabled) {
-            newColumns = Math.max(HORIZONTAL_SCROLL_MIN_COLUMNS, visibleColumns + HORIZONTAL_SCROLL_EXTRA_COLUMNS);
-            newColumns = Math.max(newColumns, visibleColumns);
+            newColumns = Math.max(visibleColumns, visibleColumns * mHorizontalWidthMultiple);
         }
         int newRows = Math.max(4, (viewHeight - mRenderer.mFontLineSpacingAndAscent) / mRenderer.mFontLineSpacing);
 
@@ -1169,7 +1166,30 @@ public final class TerminalView extends View {
 
             // render the text selection handles
             renderTextSelection();
+            drawHorizontalScrollIndicator(canvas);
         }
+    }
+
+    private void drawHorizontalScrollIndicator(Canvas canvas) {
+        if (!mHorizontalScrollEnabled || mEmulator == null) return;
+        int maxLeft = getMaxLeftColumn();
+        if (maxLeft <= 0 || getWidth() <= 0) return;
+        float density = getResources().getDisplayMetrics().density;
+        float barHeight = 3.0f * density;
+        float margin = 6.0f * density;
+        float trackLeft = margin;
+        float trackRight = getWidth() - margin;
+        if (trackRight <= trackLeft) return;
+        float trackTop = getHeight() - margin - barHeight;
+        float trackWidth = trackRight - trackLeft;
+        float thumbWidth = Math.max(barHeight * 4.0f, trackWidth * getVisibleColumns() / (float) Math.max(1, mEmulator.mColumns));
+        thumbWidth = Math.min(trackWidth, thumbWidth);
+        float thumbLeft = trackLeft + (trackWidth - thumbWidth) * (mLeftColumn / (float) maxLeft);
+        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(0x33FFFFFF);
+        canvas.drawRoundRect(trackLeft, trackTop, trackRight, trackTop + barHeight, barHeight / 2.0f, barHeight / 2.0f, paint);
+        paint.setColor(0xB3FFFFFF);
+        canvas.drawRoundRect(thumbLeft, trackTop, thumbLeft + thumbWidth, trackTop + barHeight, barHeight / 2.0f, barHeight / 2.0f, paint);
     }
 
     public TerminalSession getCurrentSession() {

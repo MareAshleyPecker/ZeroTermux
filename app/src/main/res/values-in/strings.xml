@@ -1085,6 +1085,8 @@ Reset successfully</string>
     <string name="zt_editor_word_wrap_summary">Enable automatic line wrapping in the built-in text editor</string>
     <string name="zt_terminal_horizontal_scroll">Terminal horizontal scroll</string>
     <string name="zt_terminal_horizontal_scroll_summary">Allow horizontal swiping in the terminal to view content wider than the screen</string>
+    <string name="zt_terminal_horizontal_width">Lebar terminal</string>
+    <string name="zt_terminal_horizontal_width_summary">Lebar terminal saat gulir horizontal diaktifkan, sebagai kelipatan lebar layar potret (1-10)</string>
     <string name="zt_terminal_lock_portrait">Lock portrait</string>
     <string name="zt_terminal_lock_portrait_summary">Keep the terminal in portrait orientation</string>
     <string name="container_settings">Container settings</string>

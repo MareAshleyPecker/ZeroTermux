@@ -284,6 +284,10 @@ public class TermuxActivityRootView extends ZeroTermuxBackLayout implements View
         @Override
         public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
             mStatusBarHeight =  WindowInsetsCompat.toWindowInsetsCompat(insets).getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            if (v instanceof TermuxActivityRootView) {
+                TermuxActivity activity = ((TermuxActivityRootView) v).mActivity;
+                if (activity != null) activity.applyTerminalSystemInsets(insets);
+            }
             // Let view window handle insets however it wants
             return v.onApplyWindowInsets(insets);
         }

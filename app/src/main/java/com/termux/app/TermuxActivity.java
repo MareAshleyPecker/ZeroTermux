@@ -360,6 +360,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
         View content = findViewById(android.R.id.content);
         content.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(0, 0, 0, 0);
             mNavBarHeight = insets.getSystemWindowInsetBottom();
             return insets;
         });
@@ -3066,12 +3067,40 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         ZTUserBean bean = UserSetManage.Companion.get().getZTUserBean();
         if (mTerminalView != null) {
             mTerminalView.setHorizontalScrollEnabled(bean.isTerminalHorizontalScroll());
+            mTerminalView.setHorizontalWidthMultiple(bean.getTerminalHorizontalWidthMultiple());
         }
         if (bean.isTerminalLockPortrait()) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+    }
+
+    /**
+     * Apply system bar insets manually to the terminal content. Using the content's actual
+     * window position avoids applying a second status/navigation bar padding when the window
+     * has already been inset by the system.
+     */
+    public void applyTerminalSystemInsets(android.view.WindowInsets insets) {
+        final View content = findViewById(R.id.activity_termux_content);
+        if (content == null) return;
+        final androidx.core.view.WindowInsetsCompat compat =
+            androidx.core.view.WindowInsetsCompat.toWindowInsetsCompat(insets);
+        final int statusBarTop = compat.getInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars()).top;
+        final int navBarBottom = compat.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom;
+        final View decorView = getWindow().getDecorView();
+        content.post(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            int[] location = new int[2];
+            content.getLocationInWindow(location);
+            int topPadding = Math.max(0, statusBarTop - Math.max(0, location[1]));
+            int bottomGap = Math.max(0, decorView.getHeight() - (location[1] + content.getHeight()));
+            int bottomPadding = Math.max(0, navBarBottom - bottomGap);
+            if (content.getPaddingTop() != topPadding || content.getPaddingBottom() != bottomPadding) {
+                content.setPadding(content.getPaddingLeft(), topPadding,
+                    content.getPaddingRight(), bottomPadding);
+            }
+        });
     }
 
 	 // ZeroTermux add {@

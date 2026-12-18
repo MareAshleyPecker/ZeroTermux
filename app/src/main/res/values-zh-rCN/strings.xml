@@ -1121,6 +1121,8 @@
     <string name="zt_editor_word_wrap_summary">开启后内置文本编辑器将自动换行显示</string>
     <string name="zt_terminal_horizontal_scroll">终端左右滑动</string>
     <string name="zt_terminal_horizontal_scroll_summary">开启后终端支持左右滑动查看超宽内容</string>
+    <string name="zt_terminal_horizontal_width">终端宽度</string>
+    <string name="zt_terminal_horizontal_width_summary">开启左右滑动时终端宽度相对竖屏屏幕宽度的倍数（1-10）</string>
     <string name="zt_terminal_lock_portrait">锁定竖屏</string>
     <string name="zt_terminal_lock_portrait_summary">开启后终端界面固定为竖屏</string>
     <string name="container_settings">容器设置</string>
