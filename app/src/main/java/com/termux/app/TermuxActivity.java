@@ -11,6 +11,7 @@ import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.res.Configuration;
@@ -126,7 +127,7 @@ import com.termux.zerocore.config.mainmenu.view.adapter.MainMenuPackageAdapter;
 import com.termux.zerocore.dialog.YesNoDialog;
 import com.termux.zerocore.config.other.ZTGitHubVersion;
 import com.termux.zerocore.config.ztcommand.config.XmlMenuConfig;
-import com.termux.zerocore.ai.deepseek.markdown.MarkDownAPI;
+import com.termux.zerocore.markdown.MarkDownAPI;
 import com.termux.zerocore.dialog.BeautifySettingDialog;
 import com.termux.zerocore.dialog.CommonCommandsDialog;
 import com.termux.zerocore.dialog.DownLoadDialogBoom;
@@ -150,9 +151,9 @@ import com.termux.zerocore.utils.FileIOUtils;
 import com.termux.zerocore.utils.IsInstallCommand;
 import com.termux.zerocore.utils.PhoneUtils;
 import com.termux.zerocore.utils.SingletonCommunicationUtils;
-import com.termux.zerocore.ai.agent.ZtAiAgentPanelHelper;
-import com.termux.zerocore.ai.config.ZtAiConfigSideEffects;
-import com.termux.zerocore.ai.config.ZtBeautifyUiEffects;
+
+
+import com.termux.zerocore.beautify.ZtBeautifyUiEffects;
 import com.termux.zerocore.utils.SmsUtils;
 import com.termux.zerocore.utils.UUUtils;
 import com.termux.zerocore.utils.BackgroundBlurUtils;
@@ -696,7 +697,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 }
 
                 if (key == KeyEvent.KEYCODE_VOLUME_DOWN) {
-                    openRightSideOrAiPanel();
+                    toggleRightSideDrawer();
                 }
             });
 			// @}
@@ -809,9 +810,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         findViewById(R.id.select_new_session_button).setOnClickListener(v -> {
             indexSwitch(1);
         });
-        findViewById(R.id.deepseek).setOnClickListener(view -> {
-            showAiAgentTabContent();
-        });
+
 		// @}
     }
 
@@ -1141,34 +1140,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         return mSlidingConsumer;
     }
 
-    /**
-     * 侧栏是否处于「有效打开」：完全打开，或拖动/关闭动画中进度仍较高。
-     * 进度降到阈值以下即视为关闭，以便主界面顶栏立刻出现。
-     */
-    private boolean isAiDrawerEffectivelyOpen() {
-        if (mSlidingConsumer == null || mSlidingConsumer.isClosed()) {
-            return false;
-        }
-        if (mSlidingConsumer.isOpened()) {
-            return true;
-        }
-        // 拖动/动画过程中既不是 isOpened 也不是 isClosed，用进度判断。
-        return mDrawerSwipeProgress >= 0.85f;
-    }
 
-    private void updateDrawerOpenProgress(float progress, boolean forceNotify) {
-        float old = mDrawerSwipeProgress;
-        mDrawerSwipeProgress = Math.max(0f, Math.min(1f, progress));
-        boolean wasOpen = old >= 0.85f;
-        boolean nowOpen = mDrawerSwipeProgress >= 0.85f;
-        if ((wasOpen != nowOpen || forceNotify) && mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.onDrawerVisibilityChanged();
-        }
-    }
-
-    private void updateDrawerOpenProgress(float progress) {
-        updateDrawerOpenProgress(progress, false);
-    }
 	// @}
 
 
@@ -1433,9 +1405,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     LocalBroadcastManager localBroadcastManager;
     LocalReceiver localReceiver;
     // ZeroTermux add {@
-    private ZtAiAgentPanelHelper mAiAgentPanelHelper;
-    /** 右侧/左侧抽屉当前开合进度 0~1；用于 AI 顶栏尽早出现，不必等抽屉完全关完。 */
-    private float mDrawerSwipeProgress;
+
     // @}
 
     private void initZeroView() {
@@ -1549,56 +1519,14 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         initDataMsgInfo();
         setEgInstallStatus();
         // ZeroTermux add {@
-        View aiPanelHost = findViewById(R.id.ai_agent_panel_host);
-        View aiRunningBanner = findViewById(R.id.ai_agent_running_banner);
-        if (aiPanelHost != null) {
-            mAiAgentPanelHelper = new ZtAiAgentPanelHelper(
-                aiPanelHost,
-                this,
-                () -> getDrawer().smoothClose(),
-                this::prepareAiAgentTabInDrawer,
-                // 侧栏打开时用面板内打断；关闭（含正在关闭）时用主界面顶栏
-                this::isAiDrawerEffectivelyOpen,
-                aiRunningBanner
-            );
-        }
+
         // @}
     }
 
     // ZeroTermux add {@
-    /** 切到右侧栏 AI 智能体内容区并打开抽屉（不重复改 helper 可见状态）。 */
-    private void prepareAiAgentTabInDrawer() {
-        frame_file.setVisibility(View.INVISIBLE);
-        session_rl.setVisibility(View.INVISIBLE);
-        if (!getDrawer().isOpened()) {
-            getDrawer().smoothRightOpen();
-        }
-    }
-
-    private void showAiAgentTabContent() {
-        prepareAiAgentTabInDrawer();
-        if (mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.setPanelTabVisible(true);
-        }
-    }
-
-    private void showAiAgentPanel(String selectedText) {
-        if (mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.show(selectedText);
-            return;
-        }
-        if (!getDrawer().isOpened()) {
-            getDrawer().smoothRightOpen();
-        }
-    }
-
-    private void openRightSideOrAiPanel() {
+    private void toggleRightSideDrawer() {
         if (getDrawer().isOpened()) {
             getDrawer().smoothClose();
-            return;
-        }
-        if (mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.show(null);
         } else {
             getDrawer().smoothRightOpen();
         }
@@ -1611,9 +1539,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
     @Override
     public void prepareForPageNavigation() {
-        if (mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.minimizeForNavigation();
-        }
         if (getDrawer().isOpened()) {
             getDrawer().smoothClose();
         }
@@ -1842,7 +1767,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             return;
         }
         if (x >= width - 100) {
-            openRightSideOrAiPanel();
+            toggleRightSideDrawer();
             return;
         }
         BoomWindow.SWITCH = false;
@@ -2299,7 +2224,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
         if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
             if (!ztUserBean.isResetVolume() || MainActivity.isConnected()) {
-                openRightSideOrAiPanel();
+                toggleRightSideDrawer();
                 return true;
             }
         } else if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
@@ -2316,9 +2241,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     private void indexSwitch(int index) {
-        if (mAiAgentPanelHelper != null) {
-            mAiAgentPanelHelper.setPanelTabVisible(false);
-        }
         frame_file.setVisibility(View.INVISIBLE);
         session_rl.setVisibility(View.INVISIBLE);
         switch (index) {
@@ -2340,26 +2262,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         // 1. 先移除可能存在的所有 Fragment
         Fragment fileListFragment = getSupportFragmentManager()
             .findFragmentByTag("ZFileListFragment");
-        Fragment deepSeekFragment = getSupportFragmentManager()
-            .findFragmentByTag("DeepSeekTransitFragment");
-        Fragment deepSeekMainFragment = getSupportFragmentManager()
-            .findFragmentByTag("DeepSeekMainFragment");
-        Fragment llmFragment = getSupportFragmentManager()
-            .findFragmentByTag("LLMMainFragment");
 
         if (fileListFragment != null) {
             fragmentTransaction.remove(fileListFragment);
             LogUtils.e(TAG, "Removed existing ZFileListFragment");
         }
-        if (deepSeekFragment != null) {
-            fragmentTransaction.remove(deepSeekFragment);
-        }
-        if (deepSeekMainFragment != null) {
-            fragmentTransaction.remove(deepSeekMainFragment);
-        }
-        if (llmFragment != null) {
-            fragmentTransaction.remove(llmFragment);
-        }
+
 
         // 2. 立即提交移除操作，确保状态被清理
         try {
@@ -2542,15 +2450,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                     writerMainMenuConfig(true);
                     refreshMainMenu();
                     break;
-                case ZtAiConfigSideEffects.RELOAD_BEAUTIFY_MESSAGE:
-                    initColorConfig();
-                    if (mTerminalView != null) {
-                        mTerminalView.invalidate();
-                    }
-                    break;
-                case ZtAiConfigSideEffects.RELOAD_BEAUTIFY_UI_MESSAGE:
-                    ZtBeautifyUiEffects.applyToActivity(TermuxActivity.this);
-                    break;
+
             }
         }
     };
@@ -2896,13 +2796,13 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             @Override
             public void onSwipeProcess(SmartSwipeWrapper wrapper, SwipeConsumer consumer, int direction, boolean settling, float progress) {
                 super.onSwipeProcess(wrapper, consumer, direction, settling, progress);
-                updateDrawerOpenProgress(progress);
+
             }
 
             @Override
             public void onSwipeOpened(SmartSwipeWrapper wrapper, SwipeConsumer consumer, int direction) {
                 super.onSwipeOpened(wrapper, consumer, direction);
-                updateDrawerOpenProgress(1f, true);
+
                 mTerminalView.clearFocus();
                 refreshHostIpDisplay();
                 try {
@@ -2922,8 +2822,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             @Override
             public void onSwipeClosed(SmartSwipeWrapper wrapper, SwipeConsumer consumer, int direction) {
                 super.onSwipeClosed(wrapper, consumer, direction);
-                // forceNotify：确保关闭后一定刷新主界面顶部打断条。
-                updateDrawerOpenProgress(0f, true);
+
                 // 与原版 termux-app 一致：关闭侧栏不 requestFocus，避免焦点变化自动弹出软键盘。
             }
         };
@@ -2959,7 +2858,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             }
 
         });
-        mTerminalView.getTextSelectionCursorControllerView().setAskAiListener(this::showAiAgentPanel);
 
         mTerminalView.setActionPointer2ClickListener(() -> openToolDialog(true, 0, -1));
     }
@@ -2986,7 +2884,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 }
                 Log.i(TAG, "handleKey keyCode getDrawer().isOpened(): " + getDrawer().isOpened());
                 if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-                    openRightSideOrAiPanel();
+                    toggleRightSideDrawer();
                 } else if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
                     if (!bean.isResetVolume()) {
                         if (getDrawer().isOpened()) {
@@ -3150,6 +3048,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         ZtForegroundActivityHolder.set(this);
         VideoUtils.getInstance().onResume();
         initUserData();
+        applyTerminalDisplaySettings();
         if (mInternalPassage && mMainActivity != null) {
             mMainActivity.onResume();
         }
@@ -3161,6 +3060,18 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
         filter.addAction(OTGManager.OTGManagerConstant.INSTANCE.getACTION_USB_PERMISSION());
         registerReceiver(mUsbReceiver, filter);
+    }
+
+    private void applyTerminalDisplaySettings() {
+        ZTUserBean bean = UserSetManage.Companion.get().getZTUserBean();
+        if (mTerminalView != null) {
+            mTerminalView.setHorizontalScrollEnabled(bean.isTerminalHorizontalScroll());
+        }
+        if (bean.isTerminalLockPortrait()) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        } else {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        }
     }
 
 	 // ZeroTermux add {@
@@ -3180,9 +3091,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 com.termux.zerocore.workstation.ZtWorkstationManager.ensureRunningForActiveSession(this);
             }
         }
-        if (ztUserBean.isZtAiDebugEnabled()) {
-            com.termux.zerocore.aidebug.ZtAiDebugManager.ensureRunningForActiveSession(this);
-        }
+
     }
     //@}
 

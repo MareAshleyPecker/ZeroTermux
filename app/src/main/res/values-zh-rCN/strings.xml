@@ -1119,6 +1119,10 @@
     <string name="zt_settings_note">ZeroTermux 相关设置选项</string>
 <string name="zt_editor_word_wrap">文本编辑器自动换行</string>
     <string name="zt_editor_word_wrap_summary">开启后内置文本编辑器将自动换行显示</string>
+    <string name="zt_terminal_horizontal_scroll">终端左右滑动</string>
+    <string name="zt_terminal_horizontal_scroll_summary">开启后终端支持左右滑动查看超宽内容</string>
+    <string name="zt_terminal_lock_portrait">锁定竖屏</string>
+    <string name="zt_terminal_lock_portrait_summary">开启后终端界面固定为竖屏</string>
     <string name="container_settings">容器设置</string>
     <string name="container_settings_note">应用容器内应用程序，只针对当前容器设置</string>
     <string name="about_zerotermux">关于ZeroTermux</string>
@@ -1255,12 +1259,6 @@
     <string name="zt_nav_page_menu_settings">菜单设置</string>
     <string name="zt_nav_page_zt_developer_options">开发者选项</string>
     <string name="zt_nav_page_menu_update_source">菜单更新源</string>
-    <string name="zt_nav_page_ai_settings">AI 设置</string>
-    <string name="zt_nav_page_agent_ai_settings">智能体 AI 配置</string>
-    <string name="zt_nav_page_agent_skills">Skills（技能包）</string>
-    <string name="zt_nav_page_deepseek_settings">DeepSeek 设置</string>
-    <string name="zt_nav_page_deepseek_key">DeepSeek Key</string>
-    <string name="zt_nav_page_llm_settings">自定义 LLM 设置</string>
     <string name="zt_nav_page_termux_settings">Termux 原生设置</string>
     <string name="zt_nav_page_zt_about">关于 ZeroTermux</string>
     <string name="zt_nav_page_zt_install">安装 Termux 软件</string>
@@ -1281,27 +1279,7 @@
     <string name="zt_nav_page_help">帮助</string>
     <string name="zt_nav_page_zt_command_socket">ZT 命令调试</string>
     <string name="zt_nav_page_editor">文本编辑器</string>
-    <string name="zt_agent_ai_locale_reply_prompt">重要：请始终使用与用户相同的语言回复。用户用英文则用英文，用中文则用中文。工具返回的 JSON 仅作状态参考，向用户说明时须用用户语言概括，勿逐字复述界面文案。</string>
 
-    <string name="zt_ai_agent_panel_title">打开新版本智能体</string>
-    <string name="zt_ai_agent_panel_summary">将右侧面板调整唤醒为AI智能体，可控制终端自动下发命令</string>
-    <string name="zt_ai_agent_panel_title_bar">AI 智能体</string>
-    <string name="zt_ai_agent_running_banner">AI 智能体正在运行…</string>
-    <string name="zt_ai_agent_tool_rounds_progress">工具轮次 %1$d/%2$d</string>
-    <string name="zt_ai_agent_stop">打断</string>
-    <string name="zt_ai_agent_stopped">（已打断）</string>
-    <string name="zt_ai_agent_panel_hint">在此与 AI 对话…</string>
-    <string name="zt_ai_agent_panel_send">发送</string>
-    <string name="zt_ai_agent_panel_context_label">来自终端选中：</string>
-    <string name="zt_ai_agent_panel_empty">欢迎使用ZeroTermux智能体\n
-        注意：需要配置key\n
-        \n
-        你可以说: \n\"给我安装ubuntu系统\"\n\"当前终端报错\"\n\"你帮我修复下\"\n\n
-        也可以说: \n\"把字体改成红色\"\n\"背景改成白色\"\n\"切换一个容器\"\n
-    </string>
-    <string name="zt_ai_agent_not_configured">请先在 ZeroTermux 设置 → 配置智能体AI 中填写 API Key 与模型。</string>
-    <string name="zt_ai_agent_thinking">思考中…</string>
-    <string name="zt_ai_agent_panel_open_menu">打开右侧菜单</string>
     <string name="zt_moe_remove">MOE目前作者已经不在维护，可能会出现ZeroTermux不可预知的错误结果。</string>
 
     <string-array name="options_resolution_keys">
@@ -1502,55 +1480,15 @@
     <string name="zt_command_image_backgroup">输入的背景图片路径无效</string>
     <string name="no_permission">No permission</string>
 
-    <string name="deepseek_zs">你是一个ZeroTermux助手，帮助使用ZeroTermux、Termux的用户来回答一些基础的 linux知识,所有的命令最好都使用一行如果有多行尽量使用&amp;&amp;来拼接为1行</string>
-    <string name="deepseek_zs_command">当前会话文本:</string>
-    <string name="deepseek_input_key_error_info">可能的问题:\n\n返回401，没有设置 DeepSeek Key 或者输入了错误的key</string>
 
-    <string name="deepseek_input_key_error_info_1">可能的问题:\n\n请求头错误\，输入的 API KEY 可能有特殊字符(中文的标点符号),请重新检查API KEY</string>
-    <string name="deepseek_input_key_error_start_info">错误信息:\n</string>
-    <string name="deepseek_empty">当前无会话，请点击右上角新增会话</string>
-    <string name="deepseek_send_command">发送到终端</string>
-    <string name="deepseek_settings_seepseek">设置 DeepSeek</string>
-    <string name="deepseek_settings_seepseek_summary">设置相关deepseek选择 列如:key</string>
 
-    <string name="deepseek_settings_recognition">输入代码识别关键字 </string>
-    <string name="deepseek_settings_recognition_edit">将代码识别关键字输入到此处，将自动保存</string>
-    <string name="deepseek_settings_recognition_edit_summary">将代码识别关键字输入到此处，将自动保存</string>
-    <string name="deepseek_settings_recognition_edit_info">注意！！设置完成之后，请重新在右侧栏刷新会话(在右侧栏点击左上方的返回然后重新选择进入会话)\n
-        输入代码识别参数，以逗号隔开的方式。可在 DeepSeek 会话当中显示成蓝色字符，可直接进行点击到终端操作，而不是长按复制,点击此处恢复默认</string>
-    <string name="deepseek_settings_recognition_edit_keyword">点击此处恢复默认</string>
-    <string name="deepseek_settings_recognition_error_toast">格式化命令失败,请重新设置 “代码识别关键字”</string>
 
-    <string name="deepseek_settings_url">输入 DeepSeek 接口地址</string>
-    <string name="deepseek_settings_url_edit">将官网的密钥输入到此处，将自动保存</string>
-    <string name="deepseek_settings_url_edit_summary">将官网的密钥输入到此处，将自动保存</string>
-    <string name="deepseek_settings_url_edit_info">目前默认的是 DeepSeek API接口，此处不清楚的话不要随意修改，随意修改可能导致接口无法访问</string>
 
-    <string name="deepseek_settings_key">输入 DeepSeek 密钥</string>
-    <string name="deepseek_settings_key_edit">将官网的密钥输入到此处，将自动保存</string>
-    <string name="deepseek_settings_key_edit_summary">将官网的密钥输入到此处，将自动保存</string>
-    <string name="deepseek_settings_key_edit_info">请输入 DeepSeek 官网申请的密钥，填写到此处即可。不清楚密钥怎么获取，可点击：密钥获取方式</string>
-    <string name="deepseek_settings_key_edit_info_keyword">密钥获取方式</string>
 
-    <string name="deepseek_settings_send_command">点击蓝色命令直接执行</string>
-    <string name="deepseek_settings_send_command_summary">点击显示蓝色的指令之后，直接在终端执行，而不是显示在终端</string>
 
-    <string name="deepseek_settings_send_close">发送到终端之后关闭侧边栏</string>
-    <string name="deepseek_settings_send_close_summary">在 长按 会话显示菜单当中，“发送到终端” 选项点击之后关闭右侧侧边栏</string>
 
-    <string name="deepseek_settings_ai_see">让AI看到你的终端</string>
-    <string name="deepseek_settings_ai_see_summary">不用在会话当中输入你的终端错误，直接说: 终端报错,AI会自动浏览你的终端内容(AI只能读取到你最近记录的上限600个字符内)</string>
 
-    <string name="deepseek_settings_ai_session_name">编辑会话名称</string>
 
-    <string name="deepseek_settings_ai_get_deepseek_key">获取 DeepSeek Key</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1">获取DeepSeek,先打开DeepSeek官方网站点击此处打开,然后如下图</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_keyword">点击此处打开</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_url">https://platform.deepseek.com/</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_2">登录账号之后，点击左侧栏的 API Keys</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_3">然后点击 “创建 API keys”</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_4">随意输入一个名称就行</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_5">复制此处的key到 ZT 里边的 DeepSeek 设置编辑框即可</string>
 
     <string name="zt_ssh_improt_fail">导入失败：别名丢失</string>
     <string name="zt_ssh_improt_fail_error">导入失败</string>
@@ -1661,225 +1599,16 @@
     <string name="zt_guide">双击屏幕边缘弹出左/右菜单栏\n如果你设置了ZT使用习惯,则为音量+-键\n如果打开左/右侧栏无法关闭此窗口\n长按此处强制关闭</string>
     <string name="zt_core_date_error">核心终端上下数据出错，请返回到桌面再次进入重试.</string>
 
-    <string name="deepseek_input_key_error_info_400">可能的问题:\n\n返回400，没有设置 DeepSeek Key 或者输入了错误的key</string>
-    <string name="deepseek_input_key_error_info_401">可能的问题:\n\n返回401，API key 错误，认证失败，解决方法：请检查您的 API key 是否正确</string>
-    <string name="deepseek_input_key_error_info_402">可能的问题:\n\n返回402，账号余额不足，解决方法：请确认账户余额，并前往Deepseek页面进行充值</string>
-    <string name="deepseek_input_key_error_info_403">可能的问题:\n\n返回403，未知错误</string>
-    <string name="deepseek_input_key_error_info_422">可能的问题:\n\n返回422，参数错误，解决方法：一般情况来说不太可能出现此错误，是否key没填写正确？</string>
-    <string name="deepseek_input_key_error_info_429">可能的问题:\n\n返回429，请求速率（TPM 或 RPM）达到上限，解决方法：请合理规划您的请求速率。</string>
-    <string name="deepseek_input_key_error_info_500">可能的问题:\n\n返回500，DeepSeek服务器内部故障，解决方法：请等待后重试。若问题一直存在，请联系DeepSeek解决。</string>
-    <string name="deepseek_input_key_error_info_503">可能的问题:\n\n返回503，服务器负载过高，解决方法：请稍后重试您的请求。</string>
-    <string name="deepseek_input_key_error_info_other">可能的问题:\n\n返回未能识别的code，服务器可能本次请求断开了？，解决方法：请稍后重试您的请求。</string>
 
-    <string name="ai_settings">设置 AI</string>
-    <string name="ai_settings_summary">设置具体要的AI接口，DeepSeek或者其他自定义AI路径</string>
 
-    <string name="ai_settings_main_deepseek">DeepSeek</string>
-    <string name="ai_settings_main_other">自定义</string>
-    <string name="ai_settings_main_summary">默认选择的是DeepSeek,你可以使用选择自定义来重新定义你的AI地址\n需要注意，如果切换不同的主体AI，历史聊天记录将只能在对应的主体AI当中显示\n选择完成切换之后，你需要在底部选项当中进行设置你的AI具体内容</string>
 
-    <string name="ai_settings_custom">自定义 AI 接口</string>
-    <string name="ai_settings_custom_summary">自定义你的AI链接口</string>
 
-    <string name="ai_custom_prompt">你是一个ZeroTermux助手，帮助使用ZeroTermux、Termux的用户来回答一些基础的 linux知识,所有的命令最好都使用一行如果有多行尽量使用&amp;&amp;来拼接为1行</string>
 
-    <string name="ai_custom_command">当前会话/终端文本:</string>
 
     <!-- AI Provider System -->
-    <string name="ai_settings_title">AI 设置</string>
-    <string name="ai_provider_section">AI 提供者</string>
-    <string name="ai_provider_add">添加提供者</string>
-    <string name="ai_provider_edit">编辑提供者</string>
-    <string name="ai_provider_delete_confirm">确定要删除提供者 \"%s\" 吗？</string>
-    <string name="ai_provider_delete_last">无法删除最后一个提供者</string>
-    <string name="ai_provider_name">名称</string>
-    <string name="ai_provider_name_hint">例如: DeepSeek、OpenAI</string>
-    <string name="ai_provider_format">API 格式</string>
-    <string name="ai_provider_url">API 地址</string>
-    <string name="ai_provider_url_hint">https://api.example.com/v1/chat/completions</string>
-    <string name="ai_provider_key">API 密钥</string>
-    <string name="ai_provider_key_hint">输入你的 API 密钥</string>
-    <string name="ai_provider_model">模型名称</string>
-    <string name="ai_provider_model_hint">例如: deepseek-chat、gpt-4o</string>
-    <string name="ai_provider_name_required">请输入提供者名称</string>
-    <string name="ai_provider_url_required">请输入 API 地址</string>
-    <string name="ai_provider_model_required">请输入模型名称</string>
-    <string name="ai_provider_saved">提供者已保存</string>
-    <string name="ai_provider_deleted">提供者已删除</string>
-    <string name="ai_provider_default_badge">默认</string>
-    <string name="ai_provider_set_default">设为默认</string>
-    <string name="ai_provider_set_default_done">已设为默认</string>
-    <string name="ai_format_openai">OpenAI 兼容</string>
-    <string name="ai_format_claude">Anthropic Claude</string>
-    <string name="ai_format_gemini">Google Gemini</string>
-    <string name="ai_system_prompt_section">系统提示词</string>
-    <string name="ai_system_prompt_hint">输入自定义系统提示词...</string>
-    <string name="ai_chat_title">AI 助手</string>
-    <string name="ai_confirm">确定</string>
-    <string name="ai_cancel">取消</string>
-    <string name="ai_delete">删除</string>
 
-    <string name="ai_dialog_reset">切换成功，需要重启生效</string>
-    <string name="ai_settings_other">设置其他AI</string>
-    <string name="ai_settings_other_summary">设置其他的 API_KEY 以及接口模型</string>
 
-    <string name="zt_agent_ai_settings_title">配置智能体AI</string>
-    <string name="zt_agent_ai_settings_summary">采用新的交互方式，可完全控制终端、读取终端、控制和读取ZeroTermux的所有设置</string>
-    <string name="zt_agent_ai_provider_title">选择 AI 服务商</string>
-    <string name="zt_agent_ai_provider_deepseek">DeepSeek</string>
-    <string name="zt_agent_ai_provider_openai">ChatGPT</string>
-    <string name="zt_agent_ai_provider_google">Google AI</string>
-    <string name="zt_agent_ai_provider_custom">自定义</string>
-    <string name="zt_agent_ai_api_url">API 地址</string>
-    <string name="zt_agent_ai_api_url_hint">OpenAI 兼容接口地址</string>
-    <string name="zt_agent_ai_api_url_summary">切换服务商时会填入默认地址，也可自行修改</string>
-    <string name="zt_agent_ai_api_key">API Key</string>
-    <string name="zt_agent_ai_api_key_hint">输入 API Key</string>
-    <string name="zt_agent_ai_api_key_toggle">显示或隐藏 API Key</string>
-    <string name="zt_agent_ai_api_key_summary">密钥仅保存在本机，用于智能体对话与工具调用</string>
-    <string name="zt_agent_ai_model">模型名称</string>
-    <string name="zt_agent_ai_model_hint">例如 deepseek-chat / gpt-4o-mini / gemini-2.0-flash</string>
-    <string name="zt_agent_ai_system_prompt">系统提示词（可选）</string>
-    <string name="zt_agent_ai_system_prompt_hint">留空则使用默认 ZeroTermux 智能体提示词</string>
-    <string name="zt_agent_ai_skills_title">Skills（技能包）</string>
-    <string name="zt_agent_ai_skills_summary">统一存放在 ~/.skill/&lt;名称&gt;/SKILL.md。创建后可在列表中编辑与开关启用。</string>
-    <string name="zt_agent_ai_skills_entry_summary">管理本地 Skills：启用、编辑、删除或新建技能包</string>
-    <string name="zt_agent_ai_skills_create_entry_summary">输入名称后创建 ~/.skill 目录下的 SKILL.md</string>
-    <string name="zt_agent_ai_skills_path_format">目录：%1$s/&lt;skill-id&gt;/SKILL.md</string>
-    <string name="zt_agent_ai_skills_empty">暂无其他 Skill，内置「%1$s」可供对照；也可点击下方创建</string>
-    <string name="zt_agent_ai_skills_create_new">创建新的 Skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_title">创建新的 Skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_message">输入 Skill 名称（作为目录名，小写字母、数字、连字符）</string>
-    <string name="zt_agent_ai_skills_create_name_hint">例如 my-workflow</string>
-    <string name="zt_agent_ai_skills_create_name_required">请输入 Skill 名称</string>
-    <string name="zt_agent_ai_skills_created">已创建 Skill：%1$s</string>
-    <string name="zt_agent_ai_skills_new_template"># %1$s\n\n## 说明\n在此编写该 Skill 的用途与触发场景。\n\n## 步骤\n1. </string>
-    <string name="zt_agent_ai_skills_invalid_id">名称无效，请使用小写字母、数字和连字符</string>
-    <string name="zt_agent_ai_skills_already_exists">该 Skill 已存在</string>
-    <string name="zt_agent_ai_skills_create_failed">创建 Skill 失败</string>
-    <string name="zt_agent_ai_skills_edit">编辑</string>
-    <string name="zt_agent_ai_skills_delete">删除</string>
-    <string name="zt_agent_ai_skills_delete_dialog_title">删除 Skill</string>
-    <string name="zt_agent_ai_skills_delete_dialog_message">确定删除「%1$s」？将同时删除 ~/.skill 目录下的文件，且无法恢复。</string>
-    <string name="zt_agent_ai_skills_deleted">已删除 Skill：%1$s</string>
-    <string name="zt_agent_ai_skills_delete_failed">删除 Skill 失败</string>
-    <string name="zt_agent_ai_skills_delete_not_found">Skill 不存在或已被删除</string>
-    <string name="zt_agent_ai_skills_delete_bundled">内置参考 Skill 不可删除</string>
-    <string name="zt_agent_ai_skills_prompt_header">【已启用的 Skills — 必须执行】以下不是提示文案，而是必须用工具真正完成的工作流。匹配触发条件时优先按 Skill 步骤调用终端/配置工具；与通用系统提示冲突时以 Skill 为准。禁止只口头给步骤而不执行（用户明确说「不要执行」除外）。</string>
-    <string name="zt_agent_ai_skills_capability_prompt">【本地 Skills】目录为 ~/.skill/&lt;skill-id&gt;/SKILL.md。已启用的 Skill 会注入系统提示，匹配时必须用工具执行（如 send_terminal_command）。可用 list_agent_skills 列举、save_agent_skill 保存可复用流程。用户说「保存为 skill/记住这次/做成技能包」时：若用户给了名称则用该名称作 skill_id（规范化为小写+连字符）；若未给名称则自拟简短 skill_id 与 name。保存后默认自动启用，并告知用户路径。不要为已内置的 termux-pkg-guide 再重复保存。</string>
-    <string name="zt_agent_ai_save_skill_desc">保存为 Skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_title">保存为 Skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_message">输入自定义名称（skill id），留空则由 AI 自动起名并保存到 ~/.skill/</string>
-    <string name="zt_agent_ai_save_skill_name_hint">例如 install-vim（可留空）</string>
-    <string name="zt_agent_ai_save_skill_prompt_auto_name">请将我们刚才对话中的可复用流程整理并保存为本地 Skill，目录 ~/.skill/。我没有指定名称，请你自拟一个简短的 skill_id（小写+连字符）和中文显示名，然后调用 save_agent_skill 保存并启用。</string>
-    <string name="zt_agent_ai_save_skill_prompt_with_name">请将我们刚才对话中的可复用流程整理并保存为本地 Skill，保存到 ~/.skill/，技能名称（skill_id）使用：%1$s。请调用 save_agent_skill 写入 SKILL.md 并启用。</string>
-    <string name="zt_agent_ai_tool_list_skills">列举本地 Skills</string>
-    <string name="zt_agent_ai_tool_save_skill">保存 Skill</string>
-    <string name="zt_agent_ai_skill_saved">已保存 Skill「%1$s」到 %2$s（%3$s）</string>
-    <string name="zt_agent_ai_skill_saved_enabled">已自动启用</string>
-    <string name="zt_agent_ai_skill_saved_disabled">未自动启用</string>
-    <string name="zt_agent_ai_status_configured">已配置：%1$s / %2$s</string>
-    <string name="zt_agent_ai_status_incomplete">当前服务商配置不完整，请填写 API 地址、Key 和模型</string>
-    <string name="zt_agent_ai_terminal_enabled">允许控制终端</string>
-    <string name="zt_agent_ai_terminal_enabled_summary">开启后智能体可通过工具读取终端内容并发送命令</string>
-    <string name="zt_agent_ai_zt_control_enabled">允许控制 ZeroTermux</string>
-    <string name="zt_agent_ai_zt_control_enabled_summary">开启后可通过终端 zt 命令控制 App（打开页面、侧栏、弹窗等），需同时开启「允许控制终端」</string>
-    <string name="zt_agent_ai_filesystem_enabled">允许直接读写文件</string>
-    <string name="zt_agent_ai_filesystem_enabled_summary">开启后智能体可不经终端直接列出/读取/写入/创建文件与目录</string>
-    <string name="zt_agent_ai_tool_rounds_title">工具调用轮数上限</string>
-    <string name="zt_agent_ai_tool_rounds_definition">1 轮 = AI 读终端 → 理解 → 再发下一条命令</string>
-    <string name="zt_agent_ai_tool_rounds_summary">上限为单次对话最多可自动循环的轮数，用于节省 Token，默认 40</string>
-    <string name="zt_agent_ai_tool_rounds_warning">无人看管时任务可能一直跑；上限越大，浪费 Token 越多，请按需选低档位</string>
-    <string name="zt_agent_ai_zt_control_system_prompt">你可通过 ZeroTermux 配置工具全面控制 App（无需逐项问用户权限，但危险操作须先确认）：\n1. list_zerotermux_capabilities — 列举全部设置键、美化项、openpage 页面、zt 命令；不确定时先调用。\n2. get_zerotermux_config / set_zerotermux_config — 读写 ZT 设置与美化（含内部/外部通道 isInternalPassage、工作站、AI 开关等）。\n3. open_zerotermux_page — 打开设置页（zt_settings、zero_termux_settings、agent_ai_settings 等）。\n4. run_zerotermux_zt — 优先用此执行 zt 命令（Socket，不依赖终端）：help、toast、openleft、openpage、reboot、x11status 等。\n5. run_zt_command — 备选，经终端执行 zt。\n6. get_zerotermux_left_menu / update_zerotermux_left_menu — 创建菜单前必须先 get 读取 xml_rules 与 builtin_menu_catalog；click 必须用 java:/ztShell:/jumpUrl: 等前缀。\n7. list_zerotermux_pkg_sources / switch_zerotermux_pkg_source — 与左侧「切换源」相同；默认清华源(tsinghua)；先列举方案让用户选，用户明确同意后再 switch 且 user_confirmed=true；会覆盖 sources.list 并 apt update。\n美化歧义：美化里「文字对比度」(text_shadow_enabled) 实际会让终端文字发糊——用户说「文字模糊/字糊/看不清字」应 set text_shadow_enabled=false；用户说「背景模糊/壁纸糊」才调整 blur_enabled/blur_radius。\n终端特效：用户说「雪花/下雪」→ set_zerotermux_config key=isSnowflakeShow value=true|false；「粒子/粒子动画/下雨」→ key=isRainShow；二者互斥，用 set 控制勿改菜单 XML。可 list category=beautify 或 beautify_ui 查看键名。\n内部通道切换 isInternalPassage 后通常需 reboot；reboot/重启 App 必须用户明确同意。根据工具返回 JSON 判断成功与否，禁止编造。</string>
-    <string name="zt_agent_ai_zt_requires_terminal">ZeroTermux 控制需通过终端执行 zt 命令，请同时开启「允许控制终端」（路径：ZeroTermux 设置 → 配置智能体AI）</string>
-    <string name="zt_agent_ai_tool_run_command">正在执行 ZT 命令…</string>
-    <string name="zt_agent_ai_tool_disabled">该工具未开启，请在智能体 AI 配置中打开相应权限</string>
-    <string name="zt_agent_ai_perm_enabled">已开启</string>
-    <string name="zt_agent_ai_perm_disabled">已关闭</string>
-    <string name="zt_agent_ai_permissions_status_header">【当前权限状态】（以下开关在 ZeroTermux 设置 → 配置智能体AI 中）</string>
-    <string name="zt_agent_ai_permission_guard_prompt">【权限守卫 — 必须遵守】\n1. 仅当上方「当前权限状态」为「已开启」时，才可声称能执行对应能力；为「已关闭」时禁止假装已执行。\n2. 用户请求需要「已关闭」权限的能力时：禁止编造终端输出、文件内容、安装状态、页面已打开等任何结果；必须用与用户相同的语言明确说明需要开启哪一项开关，并给出路径「ZeroTermux 设置 → 配置智能体AI」。\n3. 工具返回权限错误时，向用户转述该错误并再次提醒开启对应开关，禁止忽略错误或编造成功结果。\n4. 普通问答、解释概念时不受限；但一旦涉及「帮我执行/查看/修改/打开」，必须先核对权限状态。</string>
-    <string name="zt_agent_ai_all_tools_disabled_prompt">【全部工具权限已关闭】你当前没有任何工具（无终端、无 ZeroTermux 控制、无文件系统），只能做普通问答。用户要求执行命令、读写文件、打开页面、控制 App 时：必须说明三项权限均已关闭，并逐项告知在「配置智能体AI」中开启「允许控制终端」「允许控制 ZeroTermux」「允许直接读写文件」；禁止编造任何已执行的结果。</string>
-    <string name="zt_agent_ai_terminal_tool_disabled">权限不足：「允许控制终端」已关闭。请到 ZeroTermux 设置 → 配置智能体AI 中开启后再试。</string>
-    <string name="zt_agent_ai_zt_control_tool_disabled">权限不足：「允许控制 ZeroTermux」已关闭。请到 ZeroTermux 设置 → 配置智能体AI 中开启后再试。</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled">权限不足：「允许直接读写文件」已关闭。请到 ZeroTermux 设置 → 配置智能体AI 中开启后再试；若已开启「允许控制终端」，也可让用户改用终端命令间接操作。</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled_no_terminal">权限不足：「允许直接读写文件」与「允许控制终端」均已关闭。请到 ZeroTermux 设置 → 配置智能体AI 中至少开启其中一项后再试。</string>
-    <string name="zt_agent_ai_reset_dialog_title">注意</string>
-    <string name="zt_agent_ai_reset_dialog_message">此操作会清空你的AI智能体所有数据，推荐数据污染的时候清空(就是AI不正常)</string>
-    <string name="zt_agent_ai_reset_title">还原AI所有数据</string>
-    <string name="zt_agent_ai_reset_summary">如果AI开始胡言乱语数据被污染，就需要执行此操作</string>
-    <string name="zt_agent_ai_reset_done">已还原 AI 智能体数据</string>
-    <string name="zt_agent_ai_reset_panel_desc">还原 AI 智能体数据</string>
-    <string name="zt_agent_ai_tool_usage_prompt">普通问答、解释、闲聊请用与用户相同的语言回复，不要调用工具。仅在用户明确要求打开页面、读取/控制终端、读写文件、或执行 zt 命令时才调用工具。工具执行完成后用与用户相同的语言简要说明结果。</string>
-    <string name="zt_agent_ai_default_system_prompt">你是 ZeroTermux 内置 AI 智能体。请用与用户相同的语言简洁回答，必要时使用 Markdown。\n\n重要：不要编造或猜测终端输出、软件是否已安装、文件是否存在、命令是否已执行、页面是否已打开等事实。未经工具返回的结果，或对应权限为「已关闭」时，必须明确说「无法执行/无法确认」，并告诉用户需要在「配置智能体AI」中开启哪一项权限。</string>
-    <string name="zt_agent_ai_terminal_system_prompt">你可以使用 read_terminal、send_terminal_command、send_terminal_key。每轮对话会附带【当前可见屏幕】终端快照，描述终端时必须严格依据快照，尤其是「当前可见屏幕」段落：\n1. 可见屏幕显示 Welcome to Termux / ~ $ → 就是 Termux 主环境，禁止说是 Ubuntu、root@localhost、SSH、passwd 等快照中不存在的内容。\n2. 末行是 shell 提示符 → 命令已结束，禁止说「正在安装/请稍等」。\n3. 快照状态为「等待确认」或末行含 [Y/n]、(y/N)、Do you want to continue 等 → 必须立刻用与用户相同的语言向用户说明终端在问什么，等待用户明确回复后再 send_terminal_command 发送 y/n/Enter；禁止自动替用户确认。\n4. 对话历史里旧的终端描述可能已过期，一律以最新快照为准。\n5. 回答「终端显示什么」时，应概括可见屏幕中的实际文字，不得臆造。\n6. send_terminal_command 默认会等待命令结束（最长约 10 分钟）；pkg/apt 安装很慢时可传 max_wait_ms=1800000（30 分钟）。若返回「等待超时」且快照仍无提示符，应调用 read_terminal 继续查看，不要假设安装失败。\n危险命令需用户确认后再执行。</string>
-    <string name="zt_agent_ai_terminal_history_notice">【重要】下方对话历史中关于终端状态、Ubuntu、SSH、安装进度等描述可能已过期。回答时必须以用户最新消息末尾附带的「终端快照」为准，与快照矛盾的历史内容全部忽略。</string>
-    <string name="zt_agent_ai_terminal_disabled_prompt">【终端权限已关闭】你当前无法读取或控制终端，也没有 read_terminal / send_terminal_command 工具。用户要求查看终端、执行命令、查询安装状态、pkg/ssh 等时：禁止声称已执行、已安装/未安装或描述终端内容；必须用与用户相同的语言说明需要开启「允许控制终端」（ZeroTermux 设置 → 配置智能体AI），或让用户自行在终端运行命令后把结果贴给你。</string>
-    <string name="zt_agent_ai_zt_control_disabled_prompt">【ZeroTermux 控制权限已关闭】你当前无法跳转 App 页面、修改设置或执行 zt 命令。用户要求打开设置页、侧栏、换源、美化等时：禁止声称已完成；必须说明需要开启「允许控制 ZeroTermux」（ZeroTermux 设置 → 配置智能体AI）。run_zt_command 还需同时开启「允许控制终端」。</string>
-    <string name="zt_agent_ai_filesystem_system_prompt">你可以使用文件系统工具直接操作磁盘（不经终端，优先于 cat/echo/mkdir/ls）：\n1. list_directory — 列目录；path 可省略（默认 home）。\n2. read_file — 读文本文件；大文件可设 max_bytes。\n3. write_file — 写/覆盖文本文件（自动创建父目录）。\n4. create_file — 创建空文件；mkdir — 创建目录（含多级）。\n5. stat_path — 查看是否存在及类型/大小。\n6. delete_path — 删除文件/目录；须用户明确同意且 user_confirmed=true。\n路径支持绝对路径、相对 home、~/…，以及 /tmp（映射到 Termux $PREFIX/tmp）；仅允许 Termux files 与外部存储。若工具返回 not found，应 list_directory 查看 home 或父目录，不要反复猜测相近路径。描述文件内容必须以工具返回为准，禁止编造。安装软件、交互式命令仍用终端工具。</string>
-    <string name="zt_agent_ai_filesystem_disabled_prompt">【文件系统权限已关闭】你当前无法直接读写文件。用户要求创建/修改/查看/列出文件时：禁止声称已完成；必须说明需要开启「允许直接读写文件」（ZeroTermux 设置 → 配置智能体AI）。若「允许控制终端」已开启，可建议用户改用终端命令，但优先建议开启文件权限。</string>
-    <string name="zt_agent_ai_filesystem_disabled_no_terminal">【文件系统权限已关闭】你当前无法直接读写文件，且「允许控制终端」也关闭，无法间接用 cat/echo 操作。用户要求文件操作时：禁止声称已完成；必须说明需开启「允许直接读写文件」或「允许控制终端」（ZeroTermux 设置 → 配置智能体AI）。</string>
-    <string name="zt_agent_ai_tool_read_terminal">正在读取终端…</string>
-    <string name="zt_agent_ai_tool_send_command">正在发送命令…</string>
-    <string name="zt_agent_ai_tool_send_key">正在发送按键…</string>
-    <string name="zt_agent_ai_tool_read_after_send">命令已发送，读取终端…</string>
-    <string name="zt_agent_ai_tool_list_directory">正在列出目录…</string>
-    <string name="zt_agent_ai_tool_read_file">正在读取文件…</string>
-    <string name="zt_agent_ai_tool_write_file">正在写入文件…</string>
-    <string name="zt_agent_ai_tool_create_file">正在创建文件…</string>
-    <string name="zt_agent_ai_tool_mkdir">正在创建目录…</string>
-    <string name="zt_agent_ai_tool_delete_path">正在删除路径…</string>
-    <string name="zt_agent_ai_tool_stat_path">正在查看路径信息…</string>
-    <string name="zt_agent_ai_tool_running">正在调用工具…</string>
-    <string name="zt_agent_ai_tool_limit">智能体工具调用已达 %1$d 轮上限（与单次命令耗时无关）。任务未完成时可发送「继续」让 AI 接着排查，或拆分问题后重试</string>
-    <string name="zt_agent_ai_terminal_unavailable">终端不可用，请先在主界面打开终端会话</string>
 
-    <string name="zt_editor_ai_button">编辑器 AI</string>
-    <string name="zt_editor_ai_empty">描述你想写的代码或需要的修改，AI 会直接编辑上方文件。</string>
-    <string name="zt_editor_ai_hint">让 AI 帮你写代码…</string>
-    <string name="zt_editor_ai_unavailable">编辑器不可用（可能处于预览模式或未打开文本文件）</string>
-    <string name="zt_editor_ai_terminal_unavailable">编辑器终端不可用，请先在主界面打开 Termux 终端会话</string>
-    <string name="zt_editor_ai_system_prompt">你是 ZeroTermux 代码编辑器内置 AI。你可以创建/打开多个文件，并编辑当前激活的文件；也可读写编辑器内嵌终端，用于编译、运行和排查错误。\n\n规则：\n1. 需要多个文件时：对每个文件依次 create_file（或 open_file）→ read_editor → 写入内容；不要在一个文件里写全部代码。\n2. 切换到另一文件前，先 save_current_file 保存当前文件，再 open_file 打开目标文件。\n3. 修改前先 read_editor；可用 list_open_files 查看已打开标签。\n4. 小改动用 insert_at_cursor / replace_range；整文件用 replace_all。\n5. path 可用绝对路径，或相对当前文件所在目录。\n6. 运行按钮会执行当前目录的 build.sh（不存在则自动创建）；长按运行按钮会打开 build.sh。编译/运行逻辑应写入 build.sh，便于用户和 AI 控制。\n7. 编译或运行：优先 run_build_script（等同运行按钮）；也可用 send_terminal_command 执行 ./build.sh；工具会等待 shell 提示符或确认提示（默认最长约 10 分钟）。若快照状态为「等待确认」或含 [Y/n] 等，必须用中文告知用户并等用户同意后再回复 y/n；禁止自动确认。\n8. 编译失败时：先 read_terminal 获取完整错误，再修改代码并重试；可用 ctrl_c 中断卡住的命令。\n9. 用简洁中文说明做了什么；代码写入编辑器，回复里不要重复大段代码。\n10. 必须以工具返回的快照为准，不要编造文件内容或终端输出。\n11. 本编辑器内置 GUI 面板（底部 Dock「GUI」标签，嵌入式 VNC 连接本地 Xvfb DISPLAY=:99）。在此编译/运行带窗口程序时，禁止让用户安装 sway 或使用主界面侧栏「X11 环境」。\n12. 带窗口程序（如 Java Swing/AWT）：build.sh 会自动 ensure_java_gui；编译运行请用 run_build_script，不要用 sway 或外部 X11。\n13. GUI 程序启动后（终端出现「GUI 程序已启动」），调用 switch_editor_dock_tab tab=gui 切换到 GUI 面板，让用户看到窗口。\n14. 纯命令行编译可用 run_build_script 或 send_terminal_command ./build.sh；read_editor 快照含底部面板/GUI 状态。</string>
-    <string name="zt_agent_ai_gui_compile_prompt">【带窗口/GUI 程序编译（仅在此类需求时适用）】\n当用户要编译或运行带图形界面的程序（如 Java Swing/AWT、需要 DISPLAY 的 GUI 应用）时：\n1. 不要建议安装 sway、主界面侧栏「X11 环境」或在外部 X11 窗口中运行。\n2. 应使用 open_zerotermux_page：page_id=\"editor\"，extras 传 {\"edit_path\":\"项目目录或源文件绝对路径\"}，跳转到代码编辑器。\n3. 告知用户：编辑器底部有内置「GUI」面板（嵌入式 VNC + Xvfb DISPLAY=:99），与 Run 按钮/编辑器 AI 的 run_build_script 配套，可编译并显示窗口。\n4. 跳转后简要说明：可在编辑器点击运行，或使用编辑器 AI 继续完成编译与调试。\n5. 若无 ZeroTermux 控制权限，请说明需开启「允许控制 ZeroTermux」，或让用户手动从侧栏打开项目进入编辑器。\n其他普通终端/配置任务仍按原有方式处理，不要误跳到编辑器。</string>
-    <string name="zt_editor_ai_tool_run_build">正在运行 build.sh…</string>
-    <string name="zt_editor_ai_tool_switch_dock">正在切换面板…</string>
-    <string name="zt_editor_ai_build_in_progress">Error: 编译已在进行中</string>
-    <string name="zt_editor_ai_build_unavailable">Error: 运行器不可用</string>
-    <string name="zt_editor_ai_build_no_directory">Error: 无法确定项目目录</string>
-    <string name="zt_editor_ai_build_started">已启动 run_build_script：正在执行 ./build.sh，请用 read_terminal 查看进度。</string>
-    <string name="zt_editor_ai_build_started_gui">已启动 run_build_script（GUI 模式）：正在启动嵌入式 VNC 并执行 ./build.sh；GUI 程序启动后请 switch_editor_dock_tab tab=gui，并用 read_terminal 查看进度。</string>
-    <string name="zt_editor_ai_dock_unavailable">Error: 底部面板不可用</string>
-    <string name="zt_editor_ai_dock_switched_gui">已切换到 GUI 面板（嵌入式 VNC）</string>
-    <string name="zt_editor_ai_dock_switched_terminal">已切换到终端面板</string>
-    <string name="zt_editor_ai_dock_invalid_tab">Error: tab 必须是 gui 或 terminal</string>
-    <string name="zt_editor_ai_tool_read">正在读取编辑器…</string>
-    <string name="zt_editor_ai_tool_insert">正在插入文本…</string>
-    <string name="zt_editor_ai_tool_replace">正在替换选区…</string>
-    <string name="zt_editor_ai_tool_replace_all">正在替换全部内容…</string>
-    <string name="zt_editor_ai_tool_create">正在创建文件…</string>
-    <string name="zt_editor_ai_tool_open">正在打开文件…</string>
-    <string name="zt_editor_ai_tool_save">正在保存文件…</string>
-    <string name="zt_editor_ai_tool_list">正在列出已打开文件…</string>
-    <string name="zt_editor_ai_reset_dialog_title">注意</string>
-    <string name="zt_editor_ai_reset_dialog_message">此操作仅清空编写代码页面的 AI 对话历史，不会影响主界面智能体 AI 的配置与聊天记录。</string>
-    <string name="zt_editor_ai_reset_title">还原编辑器 AI 对话</string>
-    <string name="zt_editor_ai_reset_summary">仅清空代码编辑器的 AI 历史记录，API 配置不受影响</string>
-    <string name="zt_editor_ai_reset_done">已还原编辑器 AI 对话</string>
-    <string name="zt_editor_ai_reset_panel_desc">还原编辑器 AI 对话</string>
-    <string name="zt_editor_ai_running_bubble">AI\n运行中</string>
-    <string name="zt_editor_ai_edit_confirm_title">确认修改：%1$s</string>
-    <string name="zt_editor_ai_edit_confirm_file">目标文件：%1$s</string>
-    <string name="zt_editor_ai_edit_preview_insert">将插入以下内容：\n\n%1$s</string>
-    <string name="zt_editor_ai_edit_preview_range">将替换字符 %1$d..%2$d 为：\n\n%3$s</string>
-    <string name="zt_editor_ai_edit_preview_replace_all">将替换整个文件（约 %1$d 行）：\n\n%2$s</string>
-    <string name="zt_editor_ai_edit_preview_insert_diff">将插入 +%1$d 行。绿色为新增：</string>
-    <string name="zt_editor_ai_edit_preview_range_diff">将替换字符 %1$d..%2$d（+%3$d / −%4$d 行）。红色删除，绿色新增：</string>
-    <string name="zt_editor_ai_edit_preview_replace_all_diff">将替换整个文件（约 %1$d 行，+%2$d / −%3$d）。红色删除，绿色新增：</string>
-    <string name="zt_editor_ai_edit_diff_hint">可上下滑动查看完整对比，确认后再点确定。</string>
-    <string name="zt_editor_ai_edit_rejected">用户已拒绝此次代码修改</string>
-    <string name="zt_editor_ai_edit_no_file">Error: 当前没有可编辑的打开文件，请先在编辑器中打开文本文件</string>
-    <string name="zt_editor_ai_build_finished">编译/运行已完成，AI 已自动结束。</string>
-    <string name="zt_editor_ai_build_finished_no_terminal">已启动编译，但终端不可用，无法等待完成。</string>
-    <string name="zt_editor_ai_system_prompt_edit_rules">13. 修改代码时只能编辑当前已打开的文件，禁止用 open_file 切换到其他文件后再写入；需要新文件时用 create_file。\n14. insert_at_cursor / replace_range / replace_all 会弹出确认框，用户拒绝后不要重复相同修改。\n15. run_build_script 执行并等待编译结束后会自动结束对话，无需继续调用工具。</string>
 
     <string name="back_menu_visible">左/右栏目显示背景图片</string>
     <string name="back_menu_visible_summary">你必须确保路径:\n~Ztinfo/menuBack/\n路径下有 left.png 以及 right.png</string>
@@ -1932,25 +1661,6 @@
     <string name="install_zerotermux_os_summary">ZeroTermux 正在安装基础环境,请稍等…</string>
     <string name="loading_zerotermux">正在载入 ZeroTermux, 请稍后…</string>
     <string name="settings_keyword">设置双击功能</string>
-    <string name="zt_ai_debug_title">启用外部AI调用ZeroTermux</string>
-    <string name="zt_ai_debug_summary">使用外部AI排查ZeroTermux(极高危) 终端/日志/截屏/自动化/系统状态；Root机可完全控制</string>
-    <string name="zt_ai_debug_summary_with_endpoint">使用外部AI排查ZeroTermux(极高危)\n当前地址：%1$s（把 IP:端口 和匹配码发给 AI）</string>
-    <string name="zt_ai_debug_disclaimer_title">外部 AI 调试 — 极高危</string>
-    <string name="zt_ai_debug_disclaimer_message">开启后，同一局域网内的电脑/AI 可通过 19998 端口完全控制本机：\n\n• 读取并执行 Termux 终端命令\n• 读取 logcat / 系统日志\n• 截取屏幕、UI 自动化点击滑动\n• 读取短信、联系人、电话/SIM 信息\n• 读写文件、查看系统状态\n\n【无论是否 Root 均适用】匹配码一旦泄露，AI 可读取本机全部可访问数据。\n\n【Root 完全调试额外风险】若再开启 Root 选项，AI 可通过 su 修改系统分区、刷写文件、执行任意命令，可能导致变砖、黑屏、数据永久丢失，且无法恢复。\n\n此为极高危调试功能，用毕请立即关闭。继续即表示您完全了解风险并自行承担一切后果（含变砖）。</string>
-    <string name="zt_ai_debug_notification_title">外部 AI 调试</string>
-    <string name="zt_ai_debug_notification_text">AI 调试接口运行中，端口 19998</string>
-    <string name="zt_ai_debug_match_code_label">匹配码</string>
-    <string name="zt_ai_debug_match_code_hidden">•••••••</string>
-    <string name="zt_ai_debug_match_code_warning">【极高危】匹配码可让 AI 完全控制本机全部数据（含短信/照片/文件）。Root 模式下 AI 还可变砖、黑屏。切勿提供给不信任的人。</string>
-    <string name="zt_ai_debug_match_code_reveal">显示匹配码</string>
-    <string name="zt_ai_debug_match_code_dialog_title">极高危 — 匹配码</string>
-    <string name="zt_ai_debug_match_code_dialog_message">极高危：无论是否 Root，匹配码都会让 AI 完全控制手机可访问的一切数据。\n\n若已开启 Root 完全调试，AI 还可执行 su 命令、修改系统、导致变砖或黑屏且无法恢复。\n\n请勿在不知用途时将匹配码交给任何人。\n\n确定要显示匹配码吗？</string>
-    <string name="zt_ai_debug_port_note">默认端口：19998（局域网访问，所有请求须带 ?code=匹配码）</string>
-    <string name="zt_ai_debug_root_title">Root 完全调试</string>
-    <string name="zt_ai_debug_root_summary">su/ADB/系统级控制/UI自动化（仅 Root 机，极高危）</string>
-    <string name="zt_ai_debug_root_disclaimer_title">Root 完全调试 — 致命风险</string>
-    <string name="zt_ai_debug_root_disclaimer_message">开启后，AI 可通过 su 获得与 Root 用户相同的权限：\n\n• 执行任意系统命令（含 rm/dd 等）\n• 修改 /system、/data 等系统分区\n• UI 自动化（点击/滑动/输入）\n• 开启网络 ADB、读写任意路径\n• 查看 dumpsys/dmesg/进程/包列表\n\n可能导致：永久变砖、黑屏无法开机、数据全部丢失、账号泄露。\n\n此操作不可逆。仅建议在专用 Root 调试机上使用，用毕必须关闭。\n\n您确认承担一切后果（含变砖）？</string>
-    <string name="zt_ai_debug_root_warning">【Root 警告】开启后 AI 拥有 Root 级完全控制权，可能导致变砖、黑屏、数据永久丢失。无论是否 Root，上方匹配码本身已是极高危。</string>
     <string name="settings_keyword_summary">设置双击终端功能,选择 自定义命令、键盘、禁用</string>
     <string name="settings_keyword_summary1">当前选择</string>
     <string name="settings_keyword_item1">键盘</string>
@@ -2007,4 +1717,7 @@
     <string name="zt_crash_history_thread">线程: %1$s · 版本: %2$s</string>
     <string name="zt_crash_history_detail_meta">时间: %1$s\n线程: %2$s\n版本: %3$s\n异常: %4$s\n消息: %5$s</string>
 
+    <string name="zt_ai_command_def_hint">命令定义同左侧菜单「命令定义」(CommandDefinitionCLickConfig)。先 list_zerotermux_command_defs；添加 add_zerotermux_command_def；修改 update_zerotermux_command_def；删除 delete_zerotermux_command_def 且 user_confirmed=true；执行 run_zerotermux_command_def。append_newline=true 等同 UI「自动回车」。</string>
+    <string name="zt_ai_command_def_menu_equiv">左侧菜单 命令定义 (CommandDefinitionCLickConfig)</string>
+    <string name="zt_ai_command_def_delete_confirm_hint">删除后不可恢复。向用户说明命令名称与 shell 内容，用户明确同意后再 delete 且 user_confirmed=true。</string>
 </resources>

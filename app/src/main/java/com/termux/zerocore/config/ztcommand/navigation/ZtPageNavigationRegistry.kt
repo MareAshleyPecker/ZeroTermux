@@ -12,15 +12,9 @@ import com.termux.zerocore.activity.EditTextActivity
 import com.termux.zerocore.activity.FontActivity
 import com.termux.zerocore.activity.SwitchActivity
 import com.termux.zerocore.activity.WebViewActivity
-import com.termux.zerocore.ai.activity.MainAiSettings
-import com.termux.zerocore.ai.agent.ZtAgentAiSettingsActivity
-import com.termux.zerocore.ai.agent.ZtAgentAiSkillsActivity
-import com.termux.zerocore.ai.deepseek.activity.ZeroTermuxDeepSeekKeyActivity
-import com.termux.zerocore.ai.deepseek.activity.ZeroTermuxDeepSeekSettingsActivity
 import com.termux.zerocore.config.ztcommand.activity.SocketBaseActivity
 import com.termux.zerocore.developer.DeveloperActivity
 import com.termux.zerocore.guide.TermuxGuideActivity
-import com.termux.zerocore.llm.activity.ZeroTermuxLLMSettingsActivity
 import com.termux.zerocore.scrcpy.MainActivity
 import com.termux.zerocore.settings.ContainerSettingsMainActivity
 import com.termux.zerocore.settings.LeftMenuSettingsActivity
@@ -73,17 +67,6 @@ object ZtPageNavigationRegistry {
         "workstation" to "workstation_settings",
         "工作站" to "workstation_settings",
         "电脑工作站" to "workstation_settings",
-        "agent_ai" to "agent_ai_settings",
-        "agent ai" to "agent_ai_settings",
-        "智能体" to "agent_ai_settings",
-        "智能体设置" to "agent_ai_settings",
-        "skills" to "agent_skills",
-        "agent_skills" to "agent_skills",
-        "技能包" to "agent_skills",
-        "技能" to "agent_skills",
-        "ai_settings" to "ai_settings",
-        "deepseek" to "deepseek_settings",
-        "llm" to "llm_settings",
         "about" to "zt_about",
         "关于" to "zt_about",
         "timer" to "timer",
@@ -116,7 +99,7 @@ object ZtPageNavigationRegistry {
         "开发者选项" to "zt_developer_options"
     )
 
-    /** 从设置/智能体打开向导时需带 jump_other，否则 isJumpGuide=true 会立刻跳回主界面 */
+    /** 从设置打开向导时需带 jump_other，否则 isJumpGuide=true 会立刻跳回主界面 */
     private fun applyBootWizardExtras(intent: Intent, step: Int) {
         intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA, step)
         intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA_JUMP_OTHER, true)
@@ -130,12 +113,6 @@ object ZtPageNavigationRegistry {
         PageEntry("left_menu_settings", R.string.zt_nav_page_left_menu_settings, LeftMenuSettingsActivity::class.java),
         PageEntry("menu_update_source", R.string.zt_nav_page_menu_update_source, MenuUpdateSourceActivity::class.java),
         PageEntry("zt_developer_options", R.string.zt_nav_page_zt_developer_options, ZtDeveloperOptionsActivity::class.java),
-        PageEntry("ai_settings", R.string.zt_nav_page_ai_settings, MainAiSettings::class.java),
-        PageEntry("agent_ai_settings", R.string.zt_nav_page_agent_ai_settings, ZtAgentAiSettingsActivity::class.java),
-        PageEntry("agent_skills", R.string.zt_nav_page_agent_skills, ZtAgentAiSkillsActivity::class.java),
-        PageEntry("deepseek_settings", R.string.zt_nav_page_deepseek_settings, ZeroTermuxDeepSeekSettingsActivity::class.java),
-        PageEntry("deepseek_key", R.string.zt_nav_page_deepseek_key, ZeroTermuxDeepSeekKeyActivity::class.java),
-        PageEntry("llm_settings", R.string.zt_nav_page_llm_settings, ZeroTermuxLLMSettingsActivity::class.java),
         PageEntry("termux_settings", R.string.zt_nav_page_termux_settings, SettingsActivity::class.java),
         PageEntry("zt_about", R.string.zt_nav_page_zt_about, ZTAboutActivity::class.java),
         PageEntry("zt_install", R.string.zt_nav_page_zt_install, ZTInstallActivity::class.java),
@@ -182,13 +159,9 @@ object ZtPageNavigationRegistry {
     private val keywordRules: List<Pair<List<String>, String>> = listOf(
         listOf("开机向导", "开机引导", "引导页", "boot guide", "boot wizard", "boot_guide", "wizard") to "guide",
         listOf("工作站", "workstation") to "workstation_settings",
-        listOf("技能包", "skills", "agent skills", "agent_skills") to "agent_skills",
-        listOf("智能体", "agent ai", "agent_ai") to "agent_ai_settings",
         listOf("功能设置", "zero termux settings") to "zero_termux_settings",
         listOf("菜单设置", "menu settings") to "menu_settings",
         listOf("开发者选项", "developer options") to "zt_developer_options",
-        listOf("deepseek") to "deepseek_settings",
-        listOf("llm", "自定义 llm") to "llm_settings",
         listOf("关于", "about") to "zt_about",
         listOf("定时", "timer") to "timer",
         listOf("备份", "backup") to "backup",

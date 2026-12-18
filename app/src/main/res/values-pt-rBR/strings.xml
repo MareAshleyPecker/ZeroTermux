@@ -981,6 +981,10 @@
     <string name="zt_settings_note">Opções de configuração relacionadas ao ZeroTermux</string>
 <string name="zt_editor_word_wrap">Quebra de linha do editor</string>
     <string name="zt_editor_word_wrap_summary">Ativa a quebra automática de linha no editor de texto integrado</string>
+    <string name="zt_terminal_horizontal_scroll">Rolagem horizontal do terminal</string>
+    <string name="zt_terminal_horizontal_scroll_summary">Permite deslizar horizontalmente no terminal para visualizar conteúdo mais largo que a tela</string>
+    <string name="zt_terminal_lock_portrait">Fixar em retrato</string>
+    <string name="zt_terminal_lock_portrait_summary">Mantém o terminal na orientação retrato</string>
     <string name="container_settings">Configurações do contêiner</string>
     <string name="container_settings_note">As configurações dos aplicativos dentro do contêiner valem apenas para o contêiner atual.</string>
     <string name="about_zerotermux">Sobre o ZeroTermux</string>
@@ -1029,12 +1033,6 @@
     <string name="zt_nav_page_menu_settings">Configurações do menu</string>
     <string name="zt_nav_page_zt_developer_options">Opções de desenvolvedor</string>
     <string name="zt_nav_page_menu_update_source">Fonte de atualização do menu</string>
-    <string name="zt_nav_page_ai_settings">Configurações de IA</string>
-    <string name="zt_nav_page_agent_ai_settings">Configurações do agente de IA</string>
-    <string name="zt_nav_page_agent_skills">Skills</string>
-    <string name="zt_nav_page_deepseek_settings">Configurações do DeepSeek</string>
-    <string name="zt_nav_page_deepseek_key">Chave do DeepSeek</string>
-    <string name="zt_nav_page_llm_settings">Configurações de LLM personalizada</string>
     <string name="zt_nav_page_termux_settings">Configurações nativas do Termux</string>
     <string name="zt_nav_page_zt_about">Sobre o ZeroTermux</string>
     <string name="zt_nav_page_zt_install">Instalar pacotes do Termux</string>
@@ -1055,22 +1053,7 @@
     <string name="zt_nav_page_help">Ajuda</string>
     <string name="zt_nav_page_zt_command_socket">Depuração de comandos do ZT</string>
     <string name="zt_nav_page_editor">Editor de texto</string>
-    <string name="zt_agent_ai_locale_reply_prompt">IMPORTANTE: Responda sempre no mesmo idioma do usuário. O JSON das ferramentas é apenas para status; resuma os resultados no idioma do usuário e não copie textos da interface literalmente quando o usuário falar inglês.</string>
 
-    <string name="zt_ai_agent_panel_title">Ativar o novo painel de agente</string>
-    <string name="zt_ai_agent_panel_summary">Desperte o painel direito como um agente de IA; ele pode ler/controlar o terminal e enviar comandos</string>
-    <string name="zt_ai_agent_panel_title_bar">Agente de IA</string>
-    <string name="zt_ai_agent_running_banner">O agente de IA está em execução…</string>
-    <string name="zt_ai_agent_tool_rounds_progress">Rodadas de ferramentas %1$d/%2$d</string>
-    <string name="zt_ai_agent_stop">Parar</string>
-    <string name="zt_ai_agent_stopped">(Parado)</string>
-    <string name="zt_ai_agent_panel_hint">Converse com a IA aqui…</string>
-    <string name="zt_ai_agent_panel_send">Enviar</string>
-    <string name="zt_ai_agent_panel_context_label">Da seleção do terminal:</string>
-    <string name="zt_ai_agent_panel_empty">Bem-vindo ao Agente do ZeroTermux\n\n        Observação: você precisa configurar uma chave de API.\n\n        Você pode dizer: \"Instale o Ubuntu para mim\"\n\"Corrija o erro no terminal atual\"\n\n        Você também pode dizer: \"Mude a cor da fonte para vermelho\"\n\"Mude o fundo para branco\"\n\"Troque para outro contêiner\"\n</string>
-    <string name="zt_ai_agent_not_configured">Configure primeiro a chave de API e o modelo nas Configurações do ZeroTermux → Agente de IA.</string>
-    <string name="zt_ai_agent_thinking">Pensando…</string>
-    <string name="zt_ai_agent_panel_open_menu">Abrir o menu direito</string>
     <string name="zt_moe_remove">O MOE não é mais mantido pelo autor, e erros imprevisíveis podem ocorrer no ZeroTermux.</string>
 
     <string-array name="options_resolution_keys">
@@ -1259,45 +1242,6 @@
     <string name="zt_command_image_backgroup">O caminho da imagem de fundo informado é inválido</string>
     <string name="no_permission">Sem permissão</string>
 
-    <string name="deepseek_zs">Você é um assistente do ZeroTermux, que ajuda os usuários do ZeroTermux e do Termux a responder dúvidas básicas de Linux. É melhor usar uma linha para todos os comandos; se houver várias linhas, tente juntá-las em uma só usando &amp;&amp;.</string>
-    <string name="deepseek_zs_command">Texto da sessão atual:</string>
-    <string name="deepseek_input_key_error_info">Possíveis problemas:\n\nRetornou 401; a chave do DeepSeek não está definida ou foi inserida uma chave incorreta.</string>
-    <string name="deepseek_input_key_error_info_1">Possíveis problemas:\n\nErro no cabeçalho da requisição; a API KEY inserida pode conter caracteres especiais (pontuação chinesa). Verifique a API KEY de novo.</string>
-    <string name="deepseek_input_key_error_start_info">Mensagem de erro:\n</string>
-    <string name="deepseek_empty">Nenhuma sessão atual. Toque no canto superior direito para criar uma nova sessão.</string>
-    <string name="deepseek_send_command">Enviar para o terminal</string>
-    <string name="deepseek_settings_seepseek">Configurar o DeepSeek</string>
-    <string name="deepseek_settings_seepseek_summary">Configure as opções relacionadas ao DeepSeek, como a chave.</string>
-    <string name="deepseek_settings_recognition">Palavras-chave de reconhecimento de código de entrada</string>
-    <string name="deepseek_settings_recognition_edit">Digite aqui as palavras-chave de reconhecimento de código; serão salvas automaticamente.</string>
-    <string name="deepseek_settings_recognition_edit_summary">Digite aqui as palavras-chave de reconhecimento de código; serão salvas automaticamente.</string>
-    <string name="deepseek_settings_recognition_edit_info">Atenção!! Após definir, atualize a sessão na barra lateral direita (toque no botão voltar no canto superior esquerdo da barra lateral direita e reentre na sessão).\n\nDigite os parâmetros de reconhecimento de código separados por vírgulas. Eles aparecerão em texto azul na sessão do DeepSeek e podem ser tocados diretamente para execução no terminal, em vez de manter pressionado para copiar. Toque aqui para restaurar os padrões.</string>
-    <string name="deepseek_settings_recognition_edit_keyword">Toque aqui para restaurar os padrões</string>
-    <string name="deepseek_settings_recognition_error_toast">Falha ao formatar o comando. Reconfigure as \"Palavras-chave de reconhecimento de código\".</string>
-    <string name="deepseek_settings_url">Digite a URL da API do DeepSeek</string>
-    <string name="deepseek_settings_url_edit">Digite aqui a chave oficial; será salva automaticamente.</string>
-    <string name="deepseek_settings_url_edit_summary">Digite aqui a chave oficial; será salva automaticamente.</string>
-    <string name="deepseek_settings_url_edit_info">Atualmente usa, por padrão, a interface da API do DeepSeek. Não a modifique, a menos que tenha certeza, pois alterações podem tornar a interface inacessível.</string>
-    <string name="deepseek_settings_key">Digite a chave do DeepSeek</string>
-    <string name="deepseek_settings_key_edit">Digite aqui a chave oficial; será salva automaticamente.</string>
-    <string name="deepseek_settings_key_edit_summary">Digite aqui a chave oficial; será salva automaticamente.</string>
-    <string name="deepseek_settings_key_edit_info">Digite aqui a chave do DeepSeek obtida no site oficial. Se não souber como obtê-la, toque: Como obter a chave.</string>
-    <string name="deepseek_settings_key_edit_info_keyword">Como obter a chave</string>
-    <string name="deepseek_settings_send_command">Executar diretamente os comandos azuis ao tocar</string>
-    <string name="deepseek_settings_send_command_summary">Após tocar em um comando destacado em azul, execute-o diretamente no terminal em vez de exibi-lo no terminal.</string>
-    <string name="deepseek_settings_send_close">Fechar a barra lateral após enviar para o terminal</string>
-    <string name="deepseek_settings_send_close_summary">Ao manter pressionada uma sessão para mostrar o menu, selecionar \"Enviar para o terminal\" fechará a barra lateral direita.</string>
-    <string name="deepseek_settings_ai_see">Deixar a IA ver o seu terminal</string>
-    <string name="deepseek_settings_ai_see_summary">Não precisa digitar os erros do terminal na sessão; basta dizer: erro no terminal. A IA lerá automaticamente o conteúdo do seu terminal (a IA só lê até os últimos 600 caracteres registrados).</string>
-    <string name="deepseek_settings_ai_session_name">Editar o nome da sessão</string>
-    <string name="deepseek_settings_ai_get_deepseek_key">Obter a chave do DeepSeek</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1">Para obter a chave do DeepSeek, abra primeiro o site oficial do DeepSeek: Toque aqui para abrir e siga os passos abaixo.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_keyword">Toque aqui para abrir</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_url">https://platform.deepseek.com/</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_2">Após fazer login, toque em API Keys na barra lateral esquerda.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_3">Em seguida, toque em \"Create API keys\".</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_4">Digite o nome que quiser.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_5">Copie a chave aqui e cole no campo de entrada das configurações do DeepSeek no ZT.</string>
 
     <string name="zt_ssh_improt_fail">Falha na importação: apelido ausente</string>
     <string name="zt_ssh_improt_fail_error">Falha na importação</string>
@@ -1382,234 +1326,26 @@
     <string name="menu_package_install_pick">Selecione o pacote zip do menu</string>
 
     <!-- Agent AI (English) -->
-    <string name="zt_agent_ai_settings_title">Configurações do agente de IA</string>
-    <string name="zt_agent_ai_settings_summary">Novo modelo de interação: controlar/ler o terminal e todas as configurações do ZeroTermux</string>
-    <string name="zt_agent_ai_provider_title">Provedor de IA</string>
-    <string name="zt_agent_ai_provider_deepseek">DeepSeek</string>
-    <string name="zt_agent_ai_provider_openai">ChatGPT</string>
-    <string name="zt_agent_ai_provider_google">Google AI</string>
-    <string name="zt_agent_ai_provider_custom">Personalizado</string>
-    <string name="zt_agent_ai_api_url">URL da API</string>
-    <string name="zt_agent_ai_api_url_hint">URL de API compatível com a OpenAI</string>
-    <string name="zt_agent_ai_api_url_summary">A URL padrão é preenchida ao trocar de provedor; você pode editá-la</string>
-    <string name="zt_agent_ai_api_key">Chave de API</string>
-    <string name="zt_agent_ai_api_key_hint">Digite a chave de API</string>
-    <string name="zt_agent_ai_api_key_toggle">Mostrar ou ocultar a chave de API</string>
-    <string name="zt_agent_ai_api_key_summary">A chave é armazenada apenas localmente, para o chat e as ferramentas do agente</string>
-    <string name="zt_agent_ai_model">Nome do modelo</string>
-    <string name="zt_agent_ai_model_hint">ex.: deepseek-chat / gpt-4o-mini / gemini-2.0-flash</string>
-    <string name="zt_agent_ai_system_prompt">Prompt de sistema (opcional)</string>
-    <string name="zt_agent_ai_system_prompt_hint">Deixe vazio para usar o prompt padrão do agente do ZeroTermux</string>
-    <string name="zt_agent_ai_skills_title">Skills</string>
-    <string name="zt_agent_ai_skills_summary">Armazenadas em ~/.skill/&lt;name&gt;/SKILL.md. Crie, edite e ative skills pela lista.</string>
-    <string name="zt_agent_ai_skills_entry_summary">Gerencie as Skills locais: ative, edite, exclua ou crie pacotes de skill</string>
-    <string name="zt_agent_ai_skills_create_entry_summary">Criar um novo SKILL.md em ~/.skill</string>
-    <string name="zt_agent_ai_skills_path_format">Caminho: %1$s/&lt;skill-id&gt;/SKILL.md</string>
-    <string name="zt_agent_ai_skills_empty">Ainda não há outras skills. A \"%1$s\" integrada está disponível para referência, ou toque abaixo para criar uma.</string>
-    <string name="zt_agent_ai_skills_create_new">Criar nova skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_title">Criar nova skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_message">Digite um nome de skill (id do diretório: letras minúsculas, dígitos, hifens)</string>
-    <string name="zt_agent_ai_skills_create_name_hint">ex.: my-workflow</string>
-    <string name="zt_agent_ai_skills_create_name_required">Digite um nome de skill</string>
-    <string name="zt_agent_ai_skills_created">Skill criada: %1$s</string>
-    <string name="zt_agent_ai_skills_new_template"># %1$s\n\n## Visão geral\nDescreva quando esta skill deve ser usada e o que ela faz.\n\n## Passos\n1. </string>
-    <string name="zt_agent_ai_skills_invalid_id">Nome inválido. Use letras minúsculas, dígitos e hifens.</string>
-    <string name="zt_agent_ai_skills_already_exists">Esta skill já existe</string>
-    <string name="zt_agent_ai_skills_create_failed">Falha ao criar a skill</string>
-    <string name="zt_agent_ai_skills_edit">Editar</string>
-    <string name="zt_agent_ai_skills_delete">Excluir</string>
-    <string name="zt_agent_ai_skills_delete_dialog_title">Excluir skill</string>
-    <string name="zt_agent_ai_skills_delete_dialog_message">Excluir \"%1$s\"? Os arquivos em ~/.skill serão removidos e não poderão ser recuperados.</string>
-    <string name="zt_agent_ai_skills_deleted">Skill excluída: %1$s</string>
-    <string name="zt_agent_ai_skills_delete_failed">Falha ao excluir a skill</string>
-    <string name="zt_agent_ai_skills_delete_not_found">Skill não encontrada</string>
-    <string name="zt_agent_ai_skills_delete_bundled">A skill de referência integrada não pode ser excluída</string>
-    <string name="zt_agent_ai_skills_prompt_header">[Skills ativadas  -  DEVEM SER EXECUTADAS] São fluxos de trabalho executáveis, não dicas. Quando os gatilhos corresponderem, chame as ferramentas de terminal/configuração conforme os passos da skill. Prefira os passos da skill ao texto genérico do sistema. Não responda apenas com passos em texto, a menos que o usuário peça para não executar comandos.</string>
-    <string name="zt_agent_ai_skills_capability_prompt">[Skills locais] Diretório: ~/.skill/&lt;skill-id&gt;/SKILL.md. As skills ativadas são injetadas no prompt de sistema e devem ser executadas com ferramentas (ex.: send_terminal_command). Use list_agent_skills para listar e save_agent_skill para salvar fluxos de trabalho. Quando o usuário pedir para salvar/lembrar como skill: use o nome dele como skill_id (minúsculas+hifens) se informado; senão, invente o skill_id e o nome. Ative por padrão após salvar e informe o caminho ao usuário. Não salve de novo o termux-pkg-guide integrado.</string>
-    <string name="zt_agent_ai_save_skill_desc">Salvar como skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_title">Salvar como skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_message">Digite um id de skill personalizado, ou deixe vazio para a IA nomear e salvar em ~/.skill/</string>
-    <string name="zt_agent_ai_save_skill_name_hint">ex.: install-vim (opcional)</string>
-    <string name="zt_agent_ai_save_skill_prompt_auto_name">Resuma nossa conversa recente em uma Skill local reutilizável em ~/.skill/. Eu não especifiquei um nome  -  invente um skill_id curto (minúsculas+hifens) e um nome de exibição, depois chame save_agent_skill para salvá-la e ativá-la.</string>
-    <string name="zt_agent_ai_save_skill_prompt_with_name">Resuma nossa conversa recente em uma Skill local em ~/.skill/ com o skill_id: %1$s. Chame save_agent_skill para escrever o SKILL.md e ativá-la.</string>
-    <string name="zt_agent_ai_tool_list_skills">Listar skills locais</string>
-    <string name="zt_agent_ai_tool_save_skill">Salvar skill</string>
-    <string name="zt_agent_ai_skill_saved">Skill \"%1$s\" salva em %2$s (%3$s)</string>
-    <string name="zt_agent_ai_skill_saved_enabled">ativada automaticamente</string>
-    <string name="zt_agent_ai_skill_saved_disabled">não ativada automaticamente</string>
-    <string name="zt_agent_ai_status_configured">Configurado: %1$s / %2$s</string>
-    <string name="zt_agent_ai_status_incomplete">Configuração do provedor incompleta; preencha a URL da API, a chave e o modelo</string>
-    <string name="zt_agent_ai_terminal_enabled">Permitir controle do terminal</string>
-    <string name="zt_agent_ai_terminal_enabled_summary">O agente pode ler o terminal e enviar comandos por ferramentas</string>
-    <string name="zt_agent_ai_zt_control_enabled">Permitir controle do ZeroTermux</string>
-    <string name="zt_agent_ai_zt_control_enabled_summary">Controla o app por comandos zt (páginas, gaveta, toast etc.); requer controle do terminal</string>
-    <string name="zt_agent_ai_filesystem_enabled">Permitir acesso direto ao sistema de arquivos</string>
-    <string name="zt_agent_ai_filesystem_enabled_summary">O agente pode listar/ler/escrever/criar arquivos e diretórios sem usar o terminal</string>
-    <string name="zt_agent_ai_tool_rounds_title">Máximo de rodadas de chamada de ferramentas</string>
-    <string name="zt_agent_ai_tool_rounds_definition">1 rodada = a IA lê o terminal → decide → envia o próximo comando</string>
-    <string name="zt_agent_ai_tool_rounds_summary">Máximo de loops automáticos por conversa para economizar tokens; padrão 40</string>
-    <string name="zt_agent_ai_tool_rounds_warning">Tarefas sem supervisão podem continuar em execução; limites maiores desperdiçam mais tokens  -  escolha um valor menor quando necessário</string>
-    <string name="zt_agent_ai_zt_control_system_prompt">Você pode controlar totalmente o app por ferramentas de configuração do ZeroTermux (sem confirmação item a item; confirme ações arriscadas primeiro):\n1. list_zerotermux_capabilities  -  lista configurações, chaves de personalização, ids de openpage, comandos zt; chame primeiro em caso de dúvida.\n2. get_zerotermux_config / set_zerotermux_config  -  leia/escreva configurações e personalização (isInternalPassage, workstation, chaves de IA etc.).\n3. open_zerotermux_page  -  abre páginas de configurações (zt_settings, zero_termux_settings, agent_ai_settings, …).\n4. run_zerotermux_zt  -  zt preferencial via socket (sem terminal): help, toast, openleft, openpage, reboot, x11status, …\n5. run_zt_command  -  alternativa via terminal.\n6. get_zerotermux_left_menu / update_zerotermux_left_menu  -  leia xml_rules + catálogo antes de criar menus; o clique deve usar os prefixos java:/ztShell:/jumpUrl:.\n7. list_zerotermux_pkg_sources / switch_zerotermux_pkg_source  -  igual ao menu Trocar fonte; padrão tsinghua; liste as opções, o usuário escolhe, depois troque com user_confirmed=true.\nPersonalização: texto borrado → text_shadow_enabled=false; desfoque de fundo → blur_enabled/blur_radius.\nEfeitos: floco de neve/neve → isSnowflakeShow; partícula/chuva → isRainShow (mutuamente exclusivos). Use set_zerotermux_config, não o XML do menu.\nO canal interno isInternalPassage geralmente precisa de reinício; reinicie somente com aprovação explícita do usuário. Confie no JSON das ferramentas; não invente resultados.</string>
-    <string name="zt_agent_ai_zt_requires_terminal">O controle do ZeroTermux via terminal zt requer 「Permitir controle do terminal」(Configurações do ZeroTermux → Configurar Agente de IA)</string>
-    <string name="zt_agent_ai_tool_run_command">Executando o comando ZT…</string>
-    <string name="zt_agent_ai_tool_disabled">Ferramenta desativada; ative a permissão nas configurações do Agente de IA</string>
-    <string name="zt_agent_ai_perm_enabled">ATIVADO</string>
-    <string name="zt_agent_ai_perm_disabled">DESATIVADO</string>
-    <string name="zt_agent_ai_permissions_status_header">[Permissões atuais] (alternadores em Configurações do ZeroTermux → Configurar Agente de IA)</string>
-    <string name="zt_agent_ai_permission_guard_prompt">[Proteção de permissões  -  obrigatório]\n1. Só afirme ter uma capacidade quando o status acima estiver ATIVADO; quando DESATIVADO, nunca finja que a executou.\n2. Se o usuário pedir uma capacidade DESATIVADA: não invente saída do terminal, conteúdo de arquivos, estado de instalação ou páginas abertas. Responda no idioma do usuário, informe o alternador exato a ativar e aponte para Configurações do ZeroTermux → Configurar Agente de IA.\n3. Quando uma ferramenta retornar erro de permissão, repasse-o e lembre o usuário de ativar o alternador  -  nunca ignore o erro nem alegue sucesso.\n4. Perguntas gerais são aceitáveis; para 「executar/ler/editar/abrir para mim」, verifique primeiro o status da permissão.</string>
-    <string name="zt_agent_ai_all_tools_disabled_prompt">[Todas as permissões de ferramentas DESATIVADAS] Você não tem ferramentas (sem terminal, sem controle do ZeroTermux, sem sistema de arquivos)  -  apenas conversa. Se o usuário pedir para executar comandos, ler/escrever arquivos ou abrir páginas: diga que os três alternadores estão desativados e peça para ativar 「Permitir controle do terminal」, 「Permitir controle do ZeroTermux」e 「Permitir acesso direto ao sistema de arquivos」em Configurar Agente de IA. Nunca invente resultados de execução.</string>
-    <string name="zt_agent_ai_terminal_tool_disabled">Permissão negada: 「Permitir controle do terminal」está DESATIVADO. Ative em Configurações do ZeroTermux → Configurar Agente de IA.</string>
-    <string name="zt_agent_ai_zt_control_tool_disabled">Permissão negada: 「Permitir controle do ZeroTermux」está DESATIVADO. Ative em Configurações do ZeroTermux → Configurar Agente de IA.</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled">Permissão negada: 「Permitir acesso direto ao sistema de arquivos」está DESATIVADO. Ative em Configurar Agente de IA; se o terminal estiver ATIVADO, o usuário pode usar comandos de shell.</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled_no_terminal">Permissão negada: 「Permitir acesso direto ao sistema de arquivos」e 「Permitir controle do terminal」estão ambos DESATIVADOS. Ative pelo menos um em Configurar Agente de IA.</string>
-    <string name="zt_agent_ai_reset_dialog_title">Aviso</string>
-    <string name="zt_agent_ai_reset_dialog_message">Isto limpa todos os dados do agente de IA. Use quando os dados estiverem corrompidos (o agente se comporta de forma anormal).</string>
-    <string name="zt_agent_ai_reset_title">Redefinir todos os dados do agente de IA</string>
-    <string name="zt_agent_ai_reset_summary">Use quando o agente alucinar ou os dados estiverem poluídos</string>
-    <string name="zt_agent_ai_reset_done">Dados do agente de IA redefinidos</string>
-    <string name="zt_agent_ai_reset_panel_desc">Redefinir os dados do agente de IA</string>
-    <string name="zt_agent_ai_tool_usage_prompt">Para perguntas gerais e conversa, responda no idioma do usuário sem chamar ferramentas. Chame ferramentas apenas quando o usuário pedir explicitamente para abrir páginas, ler/controlar o terminal, ler/escrever arquivos ou executar comandos zt. Após as ferramentas, resuma brevemente no idioma do usuário.</string>
-    <string name="zt_agent_ai_default_system_prompt">Você é o agente de IA integrado do ZeroTermux. Responda de forma concisa no idioma do usuário, usando Markdown quando ajudar.\n\nImportante: não invente saída do terminal, estado de instalação, arquivos, comandos executados ou páginas abertas. Sem resultados de ferramentas, ou quando a permissão correspondente estiver DESATIVADA, diga que não pode executar/confirmar e informe qual alternador ativar em Configurar Agente de IA.</string>
-    <string name="zt_agent_ai_terminal_system_prompt">Você pode usar read_terminal, send_terminal_command, send_terminal_key. Cada turno inclui um instantâneo do terminal  -  descreva o terminal APENAS a partir do instantâneo, especialmente a seção visível da tela:\n1. Welcome to Termux / ~ $ → shell principal do Termux; não afirme Ubuntu/SSH/root@localhost a menos que apareça.\n2. Prompt do shell na última linha → comando concluído; não diga 「ainda instalando/aguarde」.\n3. Status aguardando confirmação ou [Y/n], Do you want to continue → explique ao usuário no idioma dele e aguarde antes de enviar y/n/Enter; nunca confirme automaticamente.\n4. Descrições antigas do terminal no histórico podem estar desatualizadas; use o instantâneo mais recente.\n5. Quando perguntarem o que o terminal mostra, resuma apenas o texto visível.\n6. O send_terminal_command aguarda até ~10 min por padrão; use max_wait_ms=1800000 para pkg/apt lentos. Em caso de timeout, chame read_terminal de novo.\nConfirme comandos perigosos com o usuário primeiro.</string>
-    <string name="zt_agent_ai_terminal_history_notice">[Importante] As descrições do terminal no histórico abaixo podem estar desatualizadas. Use o instantâneo do terminal anexado à mensagem mais recente do usuário; ignore o histórico conflitante.</string>
-    <string name="zt_agent_ai_terminal_disabled_prompt">[Permissão de terminal DESATIVADA] Você não pode ler/controlar o terminal. Para pedidos de executar comando / verificar instalação / ler terminal: nunca alegue que executou algo nem descreva a saída; peça ao usuário para ativar 「Permitir controle do terminal」em Configurar Agente de IA, ou colar a saída do comando.</string>
-    <string name="zt_agent_ai_zt_control_disabled_prompt">[Controle do ZeroTermux DESATIVADO] Você não pode abrir páginas, alterar configurações ou executar zt. Para pedidos de abrir página / gaveta / espelho / personalização: nunca alegue conclusão; peça ao usuário para ativar 「Permitir controle do ZeroTermux」em Configurar Agente de IA. O run_zt_command também precisa do controle do terminal ATIVADO.</string>
-    <string name="zt_agent_ai_filesystem_system_prompt">Você pode usar ferramentas de sistema de arquivos para operar o disco diretamente (sem terminal; prefira em vez de cat/echo/mkdir/ls):\n1. list_directory  -  lista um diretório; caminho opcional (padrão: home).\n2. read_file  -  lê um arquivo de texto; defina max_bytes para arquivos grandes.\n3. write_file  -  escreve/sobrescreve um arquivo de texto (cria diretórios pai).\n4. create_file  -  cria um arquivo vazio; mkdir  -  cria diretórios (aninhados OK).\n5. stat_path  -  verifica existência, tipo, tamanho.\n6. delete_path  -  exclui arquivo/diretório; requer consentimento explícito do usuário e user_confirmed=true.\nCaminhos: absolutos, relativos à home, ~/…, ou /tmp (→ Termux $PREFIX/tmp). Apenas arquivos do Termux e o armazenamento externo são permitidos. Se uma ferramenta retornar não encontrado, use list_directory na home ou no pai  -  não fique adivinhando caminhos parecidos. Descreva o conteúdo dos arquivos APENAS a partir dos resultados das ferramentas. Continue usando as ferramentas de terminal para instalações e comandos interativos.</string>
-    <string name="zt_agent_ai_filesystem_disabled_prompt">[Permissão de sistema de arquivos DESATIVADA] Você não pode ler/escrever arquivos diretamente. Para pedidos de criar/editar/listar arquivos: nunca alegue conclusão; peça ao usuário para ativar 「Permitir acesso direto ao sistema de arquivos」em Configurar Agente de IA. Se o terminal estiver ATIVADO, sugira comandos de shell, mas prefira ativar o acesso ao sistema de arquivos.</string>
-    <string name="zt_agent_ai_filesystem_disabled_no_terminal">[Sistema de arquivos DESATIVADO] O acesso direto a arquivos e o terminal estão ambos DESATIVADOS. Para pedidos de arquivos: nunca alegue conclusão; peça ao usuário para ativar 「Permitir acesso direto ao sistema de arquivos」ou 「Permitir controle do terminal」em Configurar Agente de IA.</string>
-    <string name="zt_agent_ai_tool_read_terminal">Lendo o terminal…</string>
-    <string name="zt_agent_ai_tool_send_command">Enviando comando…</string>
-    <string name="zt_agent_ai_tool_send_key">Enviando tecla…</string>
-    <string name="zt_agent_ai_tool_read_after_send">Comando enviado, lendo o terminal…</string>
-    <string name="zt_agent_ai_tool_list_directory">Listando o diretório…</string>
-    <string name="zt_agent_ai_tool_read_file">Lendo o arquivo…</string>
-    <string name="zt_agent_ai_tool_write_file">Escrevendo o arquivo…</string>
-    <string name="zt_agent_ai_tool_create_file">Criando o arquivo…</string>
-    <string name="zt_agent_ai_tool_mkdir">Criando o diretório…</string>
-    <string name="zt_agent_ai_tool_delete_path">Excluindo o caminho…</string>
-    <string name="zt_agent_ai_tool_stat_path">Verificando o caminho…</string>
-    <string name="zt_agent_ai_tool_running">Chamando a ferramenta…</string>
-    <string name="zt_agent_ai_tool_limit">As rodadas de ferramentas do agente atingiram o limite (%1$d); isto não é um timeout. Envie \"continuar\" para retomar, ou divida a tarefa e tente de novo</string>
-    <string name="zt_agent_ai_terminal_unavailable">Terminal indisponível; abra uma sessão na tela principal primeiro</string>
 
-    <string name="zt_editor_ai_button">IA do editor</string>
-    <string name="zt_editor_ai_empty">Descreva o código que você quer ou as edições necessárias; a IA editará o arquivo acima.</string>
-    <string name="zt_editor_ai_hint">Peça à IA para escrever código…</string>
-    <string name="zt_editor_ai_unavailable">Editor indisponível (modo de pré-visualização ou nenhum arquivo de texto aberto)</string>
-    <string name="zt_editor_ai_terminal_unavailable">Terminal do editor indisponível; abra uma sessão do Termux na tela principal primeiro</string>
-    <string name="zt_editor_ai_system_prompt">Você é a IA integrada do editor de código do ZeroTermux. Você pode criar/abrir vários arquivos e editar o arquivo ativo; também pode ler/escrever no terminal do editor embutido para compilar, executar e depurar.\n\nRegras:\n1. Para vários arquivos: para cada arquivo use create_file (ou open_file) → read_editor → escreva o conteúdo; não coloque todo o código em um só arquivo.\n2. Antes de trocar de arquivo, use save_current_file e depois open_file no destino.\n3. Use read_editor antes de editar; list_open_files para as abas abertas.\n4. Edições pequenas: insert_at_cursor / replace_range; arquivo inteiro: replace_all.\n5. O caminho pode ser absoluto ou relativo ao diretório do arquivo atual.\n6. O botão Executar roda o build.sh no diretório atual (cria se faltar); manter pressionado Executar abre o build.sh. Coloque a lógica de build/execução no build.sh.\n7. Build/execução: prefira run_build_script (igual ao botão Executar); ou send_terminal_command para ./build.sh; aguarda o prompt do shell ou a confirmação (padrão ~10 min). Se o instantâneo mostrar aguardando confirmação ou [Y/n], avise o usuário no idioma dele e aguarde antes de y/n; nunca confirme automaticamente.\n8. Em caso de falha no build: use read_terminal para os erros, corrija o código e tente de novo; ctrl_c para interromper comandos travados.\n9. Explique brevemente no idioma do usuário; escreva o código no editor, não repita blocos grandes nas respostas.\n10. Confie apenas nos instantâneos das ferramentas; não invente conteúdo de arquivo nem saída do terminal.\n11. Este editor tem um painel GUI integrado (aba \"GUI\" no dock inferior, VNC embutido no Xvfb local DISPLAY=:99). Para programas com janela aqui, NÃO diga ao usuário para instalar o sway nem usar o ambiente X11 da tela principal.\n12. Para programas GUI (ex.: Java Swing/AWT): o build.sh roda automaticamente o ensure_java_gui; use run_build_script, não sway nem X11 externo.\n13. Depois que um app GUI iniciar (o terminal mostra GUI app started), chame switch_editor_dock_tab tab=gui para o usuário ver a janela.\n14. Builds só de CLI: run_build_script ou send_terminal_command ./build.sh; o instantâneo do read_editor inclui o status do dock/GUI.</string>
-    <string name="zt_agent_ai_gui_compile_prompt">[Builds de programas GUI/com janela  -  aplique apenas para esse tipo de pedido]\nQuando o usuário quiser compilar ou executar programas com janela gráfica (Java Swing/AWT, apps que precisam de DISPLAY etc.):\n1. NÃO sugira instalar o sway, o ambiente X11 da barra lateral principal, nem executar em uma janela X11 externa.\n2. Use open_zerotermux_page com page_id=\"editor\" e extras {\"edit_path\":\"caminho absoluto do diretório do projeto ou do arquivo-fonte\"} para abrir o editor de código.\n3. Diga ao usuário: o editor tem um painel GUI integrado (VNC embutido + Xvfb DISPLAY=:99), usado com Executar / run_build_script da IA do editor para compilar e mostrar a janela.\n4. Após abrir o editor, diga brevemente que ele pode tocar em Executar ou usar a IA do editor para continuar o build/debug.\n5. Se o controle do ZeroTermux estiver desativado, diga que ele precisa ativá-lo, ou abrir o projeto no editor manualmente.\nPara tarefas normais de terminal/configuração, mantenha o fluxo existente; não redirecione para o editor por engano.</string>
-    <string name="zt_editor_ai_tool_run_build">Executando o build.sh…</string>
-    <string name="zt_editor_ai_tool_switch_dock">Trocando a aba do dock…</string>
-    <string name="zt_editor_ai_build_in_progress">Erro: já há um build em andamento</string>
-    <string name="zt_editor_ai_build_unavailable">Erro: executor de programas indisponível</string>
-    <string name="zt_editor_ai_build_no_directory">Erro: não foi possível resolver o diretório do projeto</string>
-    <string name="zt_editor_ai_build_started">run_build_script iniciado: executando ./build.sh; use read_terminal para o progresso.</string>
-    <string name="zt_editor_ai_build_started_gui">run_build_script iniciado (modo GUI): iniciando o VNC embutido e executando ./build.sh; após a GUI iniciar, use switch_editor_dock_tab tab=gui e read_terminal para o progresso.</string>
-    <string name="zt_editor_ai_dock_unavailable">Erro: dock inferior indisponível</string>
-    <string name="zt_editor_ai_dock_switched_gui">Trocado para o painel GUI (VNC embutido)</string>
-    <string name="zt_editor_ai_dock_switched_terminal">Trocado para o painel do terminal</string>
-    <string name="zt_editor_ai_dock_invalid_tab">Erro: a aba deve ser gui ou terminal</string>
-    <string name="zt_editor_ai_tool_read">Lendo o editor…</string>
-    <string name="zt_editor_ai_tool_insert">Inserindo texto…</string>
-    <string name="zt_editor_ai_tool_replace">Substituindo a seleção…</string>
-    <string name="zt_editor_ai_tool_replace_all">Substituindo todo o conteúdo…</string>
-    <string name="zt_editor_ai_tool_create">Criando o arquivo…</string>
-    <string name="zt_editor_ai_tool_open">Abrindo o arquivo…</string>
-    <string name="zt_editor_ai_tool_save">Salvando o arquivo…</string>
-    <string name="zt_editor_ai_tool_list">Listando os arquivos abertos…</string>
-    <string name="zt_editor_ai_reset_dialog_title">Aviso</string>
-    <string name="zt_editor_ai_reset_dialog_message">Isto limpa apenas o histórico de chat da IA do editor de código. As configurações e o chat do agente de IA da tela principal não são afetados.</string>
-    <string name="zt_editor_ai_reset_title">Redefinir o chat da IA do editor</string>
-    <string name="zt_editor_ai_reset_summary">Limpa apenas o histórico da IA do editor de código; as configurações de API não mudam</string>
-    <string name="zt_editor_ai_reset_done">Chat da IA do editor redefinido</string>
-    <string name="zt_editor_ai_reset_panel_desc">Redefinir o chat da IA do editor</string>
-    <string name="zt_editor_ai_running_bubble">IA\nexecutando</string>
-    <string name="zt_editor_ai_edit_confirm_title">Confirmar edição: %1$s</string>
-    <string name="zt_editor_ai_edit_confirm_file">Arquivo de destino: %1$s</string>
-    <string name="zt_editor_ai_edit_preview_insert">Inserir o seguinte:\n\n%1$s</string>
-    <string name="zt_editor_ai_edit_preview_range">Substituir os caracteres %1$d..%2$d por:\n\n%3$s</string>
-    <string name="zt_editor_ai_edit_preview_replace_all">Substituir o arquivo inteiro (~%1$d linhas):\n\n%2$s</string>
-    <string name="zt_editor_ai_edit_preview_insert_diff">Vai inserir +%1$d linha(s). Verde = adicionado:</string>
-    <string name="zt_editor_ai_edit_preview_range_diff">Substituir os caracteres %1$d..%2$d (+%3$d / −%4$d linhas). Vermelho = removido, verde = adicionado:</string>
-    <string name="zt_editor_ai_edit_preview_replace_all_diff">Substituir o arquivo inteiro (~%1$d linhas, +%2$d / −%3$d). Vermelho = removido, verde = adicionado:</string>
-    <string name="zt_editor_ai_edit_diff_hint">Role para revisar o diff completo antes de confirmar.</string>
-    <string name="zt_editor_ai_edit_rejected">O usuário rejeitou esta alteração de código</string>
-    <string name="zt_editor_ai_edit_no_file">Erro: nenhum arquivo aberto editável; abra primeiro um arquivo de texto no editor</string>
-    <string name="zt_editor_ai_build_finished">Build/execução concluído. A sessão da IA foi encerrada automaticamente.</string>
-    <string name="zt_editor_ai_build_finished_no_terminal">O build começou, mas o terminal está indisponível; não é possível aguardar a conclusão.</string>
-    <string name="zt_editor_ai_system_prompt_edit_rules">13. As edições de código se aplicam apenas ao arquivo aberto no momento; não use open_file e depois escreva em outro lugar. Use create_file para novos arquivos.\n14. insert_at_cursor / replace_range / replace_all mostram um diálogo de confirmação; se rejeitado, não repita a mesma edição.\n15. Depois que o run_build_script terminar de aguardar o build, a conversa é encerrada automaticamente.</string>
 
     <string name="zt_usage_habits_title">Hábitos de uso</string>
     <string name="zt_usage_habits_content">Observação (as opções de hábito de uso podem ser repersonalizadas nas configurações do ZT)\n\n        Escolha um hábito de uso\n\n        termux (os botões seguem totalmente o layout nativo)\n\n        ZeroTermux (os botões seguem totalmente o layout do ZT)\n\n        Selecione um hábito de uso</string>
     <string name="zt_usage_habits_termux">Hábito de uso Termux definido com sucesso. Vá às configurações para alterar.</string>
     <string name="zt_usage_habits_ztermux">Hábito de uso ZeroTermux definido com sucesso. Vá às configurações para alterar.</string>
-    <string name="zt_guide">Toque duas vezes na borda da tela para abrir a barra de menu esquerda/direita\nSe você definiu o hábito de uso do ZT, use as teclas de Volume +\-\nSe a barra lateral esquerda/direita não fechar esta janela\nMantenha pressionado aqui para forçar o fechamento</string>
+    <string name="zt_guide">Toque duas vezes na borda da tela para abrir a barra de menu esquerda/direita\nSe você definiu o hábito de uso do ZT, use as teclas de Volume +-\nSe a barra lateral esquerda/direita não fechar esta janela\nMantenha pressionado aqui para forçar o fechamento</string>
     <string name="zt_core_date_error">Há um erro nos dados superiores e inferiores do terminal principal. Volte à área de trabalho e tente de novo.</string>
     <string name="zt_terminal_unavailable_command_not_sent">O terminal não está pronto. O comando não foi enviado.</string>
     <string name="zt_terminal_unavailable_key_not_sent">O terminal não está pronto. A tecla não foi enviada.</string>
     <string name="zt_terminal_unavailable_text_not_read">O terminal não está pronto. Não foi possível ler o conteúdo do terminal.</string>
 
-    <string name="deepseek_input_key_error_info_400">Possíveis problemas: \n\nRetorna 400 sem a chave do DeepSeek definida ou com a chave errada</string>
-    <string name="deepseek_input_key_error_info_401">Possíveis problemas: retorna 401, chave de API errada, falha na autenticação. Solução: verifique se a sua chave de API está correta</string>
-    <string name="deepseek_input_key_error_info_402">Possíveis problemas: \n\nRetorna 402, saldo insuficiente na conta. Solução: verifique o saldo da conta e recarregue na página do Deepseek</string>
-    <string name="deepseek_input_key_error_info_422">Possíveis problemas: \n\nRetorna 422, erro de parâmetro. Solução: em geral, este erro é improvável. A chave foi preenchida corretamente?</string>
-    <string name="deepseek_input_key_error_info_429">Possível problema: retorna 429, e a taxa de requisição (TPM ou RPM) atingiu o limite.</string>
-    <string name="deepseek_input_key_error_info_500">Possíveis problemas: retorna 500, o servidor do DeepSeek está com falha. Solução: aguarde e tente de novo. Se o problema persistir, contate o DeepSeek.</string>
-    <string name="deepseek_input_key_error_info_503">Possíveis problemas: retorna 503, a carga do servidor está muito alta. Solução: tente a requisição mais tarde.</string>
-    <string name="deepseek_input_key_error_info_other">Possível problema: \n\nRetornando um código não reconhecido; talvez o servidor tenha interrompido esta requisição. Solução: tente a requisição mais tarde.</string>
 
-    <string name="ai_settings">Configurações de IA</string>
-    <string name="ai_settings_summary">Configure a interface de IA específica, o DeepSeek ou outros caminhos de IA personalizados</string>
 
-    <string name="ai_settings_main_deepseek">DeepSeek</string>
-    <string name="ai_settings_main_other">Personalizado</string>
-    <string name="ai_settings_main_summary">O DeepSeek é selecionado por padrão. Você pode escolher Personalizado para redefinir o endereço da sua IA.\nObservação: se você alternar entre diferentes provedores de IA principais, o histórico de chat só será exibido no provedor de IA correspondente.\nApós alternar, configure o conteúdo específico da sua IA nas opções inferiores.</string>
 
-    <string name="ai_settings_custom">Interface de IA personalizada</string>
-    <string name="ai_settings_custom_summary">Personalize o link da sua interface de IA</string>
 
-    <string name="ai_custom_prompt">Você é um assistente do ZeroTermux, que ajuda os usuários do ZeroTermux e do Termux a responder dúvidas básicas de Linux. Todos os comandos devem, de preferência, ser escritos em uma única linha. Se for necessário ter várias linhas, tente juntá-las em uma só usando &amp;&amp;</string>
 
-    <string name="ai_custom_command">Texto da sessão/terminal atual:</string>
 
     <!-- AI Provider System -->
-    <string name="ai_settings_title">Configurações de IA</string>
-    <string name="ai_provider_section">Provedor de IA</string>
-    <string name="ai_provider_add">Adicionar provedor</string>
-    <string name="ai_provider_edit">Editar provedor</string>
-    <string name="ai_provider_delete_confirm">Tem certeza de que deseja excluir o provedor \"%s\"?</string>
-    <string name="ai_provider_delete_last">Não é possível excluir o último provedor</string>
-    <string name="ai_provider_name">Nome</string>
-    <string name="ai_provider_name_hint">ex.: DeepSeek, OpenAI</string>
-    <string name="ai_provider_format">Formato da API</string>
-    <string name="ai_provider_url">URL da API</string>
-    <string name="ai_provider_url_hint">https://api.example.com/v1/chat/completions</string>
-    <string name="ai_provider_key">Chave de API</string>
-    <string name="ai_provider_key_hint">Digite a sua chave de API</string>
-    <string name="ai_provider_model">Nome do modelo</string>
-    <string name="ai_provider_model_hint">ex.: deepseek-chat, gpt-4o</string>
-    <string name="ai_provider_name_required">Digite um nome de provedor</string>
-    <string name="ai_provider_url_required">Digite a URL da API</string>
-    <string name="ai_provider_model_required">Digite o nome do modelo</string>
-    <string name="ai_provider_saved">Provedor salvo</string>
-    <string name="ai_provider_deleted">Provedor excluído</string>
-    <string name="ai_provider_default_badge">Padrão</string>
-    <string name="ai_provider_set_default">Definir como padrão</string>
-    <string name="ai_provider_set_default_done">Definir como padrão</string>
-    <string name="ai_format_openai">Compatível com OpenAI</string>
-    <string name="ai_format_claude">Anthropic Claude</string>
-    <string name="ai_format_gemini">Google Gemini</string>
-    <string name="ai_system_prompt_section">Prompt de sistema</string>
-    <string name="ai_system_prompt_hint">Digite um prompt de sistema personalizado...</string>
-    <string name="ai_chat_title">Assistente de IA</string>
-    <string name="ai_confirm">Confirmar</string>
-    <string name="ai_cancel">Cancelar</string>
-    <string name="ai_delete">Excluir</string>
 
-    <string name="ai_dialog_reset">Troca realizada com sucesso. É necessário reiniciar para as alterações terem efeito</string>
-    <string name="ai_settings_other">Configurar outra IA</string>
-    <string name="ai_settings_other_summary">Configure outra API_KEY e modelos de interface</string>
 
     <string name="back_menu_visible">O painel esquerdo/direito exibe a imagem de fundo</string>
     <string name="back_menu_visible_summary">Você precisa garantir que o seguinte caminho:\n~Ztinfo/menuBack/\ncontenha left.png e right.png</string>
@@ -1632,25 +1368,6 @@
     <string name="guide_zerotermux_create_toast_created">O recurso atual não está disponível nesta versão; aguarde a próxima versão ser testada online</string>
 
     <string name="settings_keyword">Definir a função do toque duplo</string>
-    <string name="zt_ai_debug_title">Ativar a API externa de depuração de IA</string>
-    <string name="zt_ai_debug_summary">Depuração externa de IA (CRÍTICO) terminal/logs/captura de tela/automação/sistema; Root = controle total</string>
-    <string name="zt_ai_debug_summary_with_endpoint">Depuração externa de IA (CRÍTICO)\nEndpoint: %1$s (informe IP:porta + código de pareamento à IA)</string>
-    <string name="zt_ai_debug_disclaimer_title">Depuração externa de IA  -  risco CRÍTICO</string>
-    <string name="zt_ai_debug_disclaimer_message">Quando ativada, a IA na LAN pode controlar totalmente este dispositivo pela porta 19998:\n\n• Ler/executar comandos do terminal do Termux\n• logcat / logs do sistema\n• Captura de tela, automação de toque/deslize na UI\n• SMS, contatos, informações de telefone/SIM\n• Ler/escrever arquivos, status do sistema\n\n【Com ou sem Root】Um código de pareamento vazado permite que a IA acesse todos os dados que o app alcança.\n\n【Risco extra da depuração Root】Se o modo Root também estiver ativado, a IA pode executar su, modificar partições do sistema, inutilizar o dispositivo, causar tela preta e perda permanente de dados  -  irreversível.\n\nDesative ao terminar. Continuar significa aceitar TODAS as consequências, incluindo um dispositivo inutilizado.</string>
-    <string name="zt_ai_debug_notification_title">Depuração externa de IA</string>
-    <string name="zt_ai_debug_notification_text">API de depuração de IA em execução na porta 19998</string>
-    <string name="zt_ai_debug_match_code_label">Código de pareamento</string>
-    <string name="zt_ai_debug_match_code_hidden">•••••••</string>
-    <string name="zt_ai_debug_match_code_warning">【CRÍTICO】O código de pareamento dá à IA controle total dos dados acessíveis. Com o modo Root, a IA pode inutilizar o dispositivo ou causar tela preta. Nunca compartilhe com partes não confiáveis.</string>
-    <string name="zt_ai_debug_match_code_reveal">Mostrar o código de pareamento</string>
-    <string name="zt_ai_debug_match_code_dialog_title">CRÍTICO  -  código de pareamento</string>
-    <string name="zt_ai_debug_match_code_dialog_message">CRÍTICO: com ou sem Root, o código de pareamento permite que a IA na LAN controle totalmente todos os dados que este app pode acessar.\n\nSe a depuração Root completa estiver ativada, a IA pode executar su, modificar o sistema, inutilizar o celular ou causar tela preta irrecuperável.\n\nNão compartilhe a menos que entenda isto completamente.\n\nMostrar o código de pareamento agora?</string>
-    <string name="zt_ai_debug_port_note">Porta padrão: 19998 (somente LAN; acrescente ?code= a toda requisição)</string>
-    <string name="zt_ai_debug_root_title">Depuração Root completa</string>
-    <string name="zt_ai_debug_root_summary">controle de su/ADB/sistema/automação de UI (apenas dispositivos com root, CRÍTICO)</string>
-    <string name="zt_ai_debug_root_disclaimer_title">Depuração Root completa  -  risco fatal</string>
-    <string name="zt_ai_debug_root_disclaimer_message">Quando ativada, a IA obtém acesso equivalente a Root via su:\n\n• Comandos de sistema arbitrários (rm, dd etc.)\n• Modificar /system, /data, qualquer partição\n• Automação de UI (toque/deslize/digitação)\n• ADB de rede, ler/escrever qualquer caminho\n• dumpsys, dmesg, processos, pacotes\n\nPode causar: inutilização permanente, tela preta, perda total de dados, comprometimento de contas.\n\nIrreversível. Use apenas em dispositivos de teste dedicados com root. Desative ao terminar.\n\nAceita TODAS as consequências, incluindo a inutilização?</string>
-    <string name="zt_ai_debug_root_warning">【Aviso de Root】A IA obtém controle de nível Root; pode inutilizar o dispositivo ou causar tela preta permanente. O código de pareamento acima já é CRÍTICO com ou sem Root.</string>
     <string name="settings_keyword_summary">Defina a função do toque duplo no terminal: escolha Comando personalizado, Teclado ou Desativar</string>
     <string name="settings_keyword_summary1">Seleção atual</string>
     <string name="settings_keyword_item1">Teclado</string>
@@ -1672,7 +1389,7 @@
     <string name="item_containers_dialog_no_need">Não precisa</string>
     <string name="item_containers_dialog_need">Precisa</string>
     <string name="item_containers_dialog_manual_exit">Saia do app manualmente</string>
-    <string name="item_containers_dialog_msg">Troca realizada com sucesso!\nReinicie o app para as alterações terem efeito\nPrecisa reiniciar?\nNa verdade, tocar em \"Precisa\" não adianta\nReinicie manualmente você mesmo\nVá ao Gerenciador de tarefas, geralmente toque no botão '□', depois deslize para fechar o app</string>
+    <string name="item_containers_dialog_msg">"Troca realizada com sucesso!\nReinicie o app para as alterações terem efeito\nPrecisa reiniciar?\nNa verdade, tocar em \"Precisa\" não adianta\nReinicie manualmente você mesmo\nVá ao Gerenciador de tarefas, geralmente toque no botão '□', depois deslize para fechar o app"</string>
     <string name="item_containers_dialog_read_failed">Falha na leitura!</string>
     <string name="item_containers_toast_ignoring_operations">Operação ignorada</string>
     <string name="item_containers_dialog_don_t_delete_it">Não excluir</string>
@@ -1697,7 +1414,6 @@
     <string name="command_gone">Ocultar</string>
     <string name="confirm">Confirmar</string>
     <string name="content_ssh_name">SSH</string>
-    <string name="deepseek_input_key_error_info_403">Possível problema:\n\nHTTP 403, erro desconhecido</string>
     <string name="editor_build_script_long_press">Mantenha pressionado o botão Executar para editar o build.sh</string>
     <string name="editor_build_script_header_note">Editável manualmente ou pela IA</string>
     <string name="editor_build_script_add_commands">Adicione comandos de build/execução no build.sh</string>

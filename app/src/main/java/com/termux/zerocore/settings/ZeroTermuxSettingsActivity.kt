@@ -32,6 +32,12 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
     private val editorWordWrapSwitch by lazy { findViewById<SwitchCompat>(R.id.editor_word_wrap_switch) }
     private val editorWordWrapLl by lazy { findViewById<LinearLayout>(R.id.editor_word_wrap_ll) }
 
+    private val terminalHorizontalScrollSwitch by lazy { findViewById<SwitchCompat>(R.id.terminal_horizontal_scroll_switch) }
+    private val terminalHorizontalScrollLl by lazy { findViewById<LinearLayout>(R.id.terminal_horizontal_scroll_ll) }
+
+    private val terminalLockPortraitSwitch by lazy { findViewById<SwitchCompat>(R.id.terminal_lock_portrait_switch) }
+    private val terminalLockPortraitLl by lazy { findViewById<LinearLayout>(R.id.terminal_lock_portrait_ll) }
+
     private val mSettingsKeywordFunCardViewLayout by lazy { findViewById<CardView>(R.id.settings_keyword_fun_card) }
     private val mSettingsKeywordFunTextView by lazy { findViewById<TextView>(R.id.settings_keyword_fun_text_summary) }
 
@@ -49,6 +55,8 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
         setSwitchStatus(isToolShowSwitch, isToolShowLl)
         setSwitchStatus(volumeFunctionSwitch, volumeFunctionLl)
         setSwitchStatus(editorWordWrapSwitch, editorWordWrapLl)
+        setSwitchStatus(terminalHorizontalScrollSwitch, terminalHorizontalScrollLl)
+        setSwitchStatus(terminalLockPortraitSwitch, terminalLockPortraitLl)
         findViewById<CardView>(R.id.save_path).setOnClickListener {
             val intent = Intent(this, TermuxGuideActivity::class.java)
             intent.putExtra(GUIDE_EXTRA, GUIDE_CREATE_FOLDER)
@@ -64,6 +72,8 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
         isToolShowSwitch.isChecked = ztUserBean.isToolShow
         volumeFunctionSwitch.isChecked = ztUserBean.isResetVolume
         editorWordWrapSwitch.isChecked = ztUserBean.isEditorWordWrap
+        terminalHorizontalScrollSwitch.isChecked = ztUserBean.isTerminalHorizontalScroll
+        terminalLockPortraitSwitch.isChecked = ztUserBean.isTerminalLockPortrait
         mSettingsKeywordFunTextView.text =
             "${UUtils.getString(R.string.settings_keyword_summary1)}: " +
                 "${KeyWordFunDialog.getDoubleClickString(ztUserBean.doubleClickFun)}\n" +
@@ -102,6 +112,12 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
                 }
                 editorWordWrapSwitch -> {
                     ztUserBean.isEditorWordWrap = switchCompat.isChecked
+                }
+                terminalHorizontalScrollSwitch -> {
+                    ztUserBean.isTerminalHorizontalScroll = switchCompat.isChecked
+                }
+                terminalLockPortraitSwitch -> {
+                    ztUserBean.isTerminalLockPortrait = switchCompat.isChecked
                 }
             }
             UserSetManage.get().setZTUserBean(ztUserBean)

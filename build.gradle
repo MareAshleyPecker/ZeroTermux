@@ -3,14 +3,14 @@ buildscript {
     ext.kotlin_version = '2.2.0'
     // @}
     repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
         mavenCentral()
         google()
         // ZeroTermux add {@
         maven { url 'https://jitpack.io' }
         maven { url "https://repo.eclipse.org/content/repositories/paho-snapshots/" }
-        //maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
-        maven { setUrl("https://maven.aliyun.com/repository/public") }
-        maven { setUrl("https://maven.aliyun.com/repository/google") }
         // @}
 
     }
@@ -26,14 +26,14 @@ buildscript {
 
 allprojects {
     repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
         google()
         mavenCentral()
         maven { url "https://jitpack.io" }
         // ZeroTermux add {@
         maven { url "https://repo.eclipse.org/content/repositories/paho-snapshots/" }
-        //maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
-        maven { setUrl("https://maven.aliyun.com/repository/public") }
-        maven { setUrl("https://maven.aliyun.com/repository/google") }
         // @}
     }
 }

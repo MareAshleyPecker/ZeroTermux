@@ -83,6 +83,17 @@ public final class TerminalView extends View {
 
     /** What was left in from scrolling movement. */
     float mScrollRemainder;
+    /** What was left in from horizontal scrolling movement, in pixels. */
+    float mHorizontalScrollRemainder;
+
+    /** The leftmost terminal column currently shown by the horizontal viewport. */
+    int mLeftColumn;
+    /** Whether the terminal is wider than the view and can be panned horizontally. */
+    private boolean mHorizontalScrollEnabled = true;
+    /** Extra columns kept off-screen so long terminal lines can be panned into view. */
+    private static final int HORIZONTAL_SCROLL_EXTRA_COLUMNS = 40;
+    /** Minimum terminal width used when horizontal scrolling is enabled. */
+    private static final int HORIZONTAL_SCROLL_MIN_COLUMNS = 80;
 
     /** If non-zero, this is the last unicode code point received if that was a combining character. */
     int mCombiningAccent;
@@ -143,6 +154,7 @@ public final class TerminalView extends View {
             @Override
             public boolean onUp(MotionEvent event) {
                 mScrollRemainder = 0.0f;
+                mHorizontalScrollRemainder = 0.0f;
                 if (mEmulator != null && mEmulator.isMouseTrackingActive() && !event.isFromSource(InputDevice.SOURCE_MOUSE) && !isSelectingText() && !scrolledWithFinger) {
                     // Quick event processing when mouse tracking is active - do not wait for check of double tapping
                     // for zooming.
@@ -178,10 +190,17 @@ public final class TerminalView extends View {
                     sendMouseEventCode(e, TerminalEmulator.MOUSE_LEFT_BUTTON_MOVED, true);
                 } else {
                     scrolledWithFinger = true;
-                    distanceY += mScrollRemainder;
-                    int deltaRows = (int) (distanceY / mRenderer.mFontLineSpacing);
-                    mScrollRemainder = distanceY - deltaRows * mRenderer.mFontLineSpacing;
-                    doScroll(e, deltaRows);
+                    if (mHorizontalScrollEnabled && Math.abs(distanceX) > Math.abs(distanceY)) {
+                        distanceX += mHorizontalScrollRemainder;
+                        int deltaColumns = (int) (distanceX / mRenderer.mFontWidth);
+                        mHorizontalScrollRemainder = distanceX - deltaColumns * mRenderer.mFontWidth;
+                        doHorizontalScroll(deltaColumns);
+                    } else {
+                        distanceY += mScrollRemainder;
+                        int deltaRows = (int) (distanceY / mRenderer.mFontLineSpacing);
+                        mScrollRemainder = distanceY - deltaRows * mRenderer.mFontLineSpacing;
+                        doScroll(e, deltaRows);
+                    }
                 }
                 return true;
             }
@@ -202,6 +221,27 @@ public final class TerminalView extends View {
 
                 final boolean mouseTrackingAtStartOfFling = mEmulator.isMouseTrackingActive();
                 float SCALE = 0.25f;
+                if (mHorizontalScrollEnabled && !mouseTrackingAtStartOfFling
+                    && Math.abs(velocityX) > Math.abs(velocityY) && getMaxLeftColumn() > 0) {
+                    final int maxLeftColumn = getMaxLeftColumn();
+                    mScroller.fling(mLeftColumn, 0, -(int) (velocityX * SCALE), 0, 0, maxLeftColumn, 0, 0);
+                    post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (mEmulator == null) {
+                                mScroller.abortAnimation();
+                                return;
+                            }
+                            if (mScroller.isFinished()) return;
+                            boolean more = mScroller.computeScrollOffset();
+                            int newLeft = mScroller.getCurrX();
+                            int diff = newLeft - mLeftColumn;
+                            doHorizontalScroll(diff);
+                            if (more) post(this);
+                        }
+                    });
+                    return true;
+                }
                 if (mouseTrackingAtStartOfFling) {
                     mScroller.fling(0, 0, 0, -(int) (velocityY * SCALE), 0, 0, -mEmulator.mRows / 2, mEmulator.mRows / 2);
                 } else {
@@ -298,6 +338,8 @@ public final class TerminalView extends View {
     public boolean attachSession(TerminalSession session) {
         if (session == mTermSession) return false;
         mTopRow = 0;
+        mLeftColumn = 0;
+        mHorizontalScrollRemainder = 0.0f;
 
         mTermSession = session;
         mEmulator = null;
@@ -502,6 +544,7 @@ public final class TerminalView extends View {
 
         mEmulator.clearScrollCounter();
 
+        ensureCursorVisibleHorizontally();
         invalidate();
         if (mAccessibilityEnabled) setContentDescription(getText());
     }
@@ -552,7 +595,7 @@ public final class TerminalView extends View {
      * @return Array with the column and row.
      */
     public int[] getColumnAndRow(MotionEvent event, boolean relativeToScroll) {
-        int column = (int) (event.getX() / mRenderer.mFontWidth);
+        int column = (int) (event.getX() / mRenderer.mFontWidth) + mLeftColumn;
         int row = (int) ((event.getY() - mRenderer.mFontLineSpacingAndAscent) / mRenderer.mFontLineSpacing);
         if (relativeToScroll) {
             row += mTopRow;
@@ -593,6 +636,68 @@ public final class TerminalView extends View {
                 mTopRow = Math.min(0, Math.max(-(mEmulator.getScreen().getActiveTranscriptRows()), mTopRow + (up ? -1 : 1)));
                 if (!awakenScrollBars()) invalidate();
             }
+        }
+    }
+
+    /** Pan the horizontal viewport by the given number of terminal columns. */
+    void doHorizontalScroll(int columns) {
+        if (!mHorizontalScrollEnabled || mEmulator == null || columns == 0) return;
+        int newLeft = Math.max(0, Math.min(getMaxLeftColumn(), mLeftColumn + columns));
+        if (newLeft != mLeftColumn) {
+            mLeftColumn = newLeft;
+            invalidate();
+        }
+    }
+
+    private int getVisibleColumns() {
+        if (mRenderer == null || getWidth() <= 0) return 1;
+        return Math.max(1, (int) (getWidth() / mRenderer.mFontWidth));
+    }
+
+    private int getMaxLeftColumn() {
+        if (mEmulator == null) return 0;
+        return Math.max(0, mEmulator.mColumns - getVisibleColumns());
+    }
+
+    /** Keep the cursor inside the horizontal viewport after terminal output. */
+    private void ensureCursorVisibleHorizontally() {
+        if (!mHorizontalScrollEnabled || mEmulator == null || mRenderer == null || getWidth() <= 0) return;
+        if (isSelectingText()) return;
+        final int visibleColumns = getVisibleColumns();
+        final int cursorColumn = mEmulator.getCursorCol();
+        int newLeft = mLeftColumn;
+        if (cursorColumn < mLeftColumn) {
+            newLeft = Math.max(0, cursorColumn - 1);
+        } else if (cursorColumn >= mLeftColumn + visibleColumns) {
+            newLeft = cursorColumn - visibleColumns + 1;
+        }
+        newLeft = Math.max(0, Math.min(getMaxLeftColumn(), newLeft));
+        if (newLeft != mLeftColumn) mLeftColumn = newLeft;
+    }
+
+    /** Enable or disable horizontal panning of a terminal wider than the view. */
+    public void setHorizontalScrollEnabled(boolean enabled) {
+        if (mHorizontalScrollEnabled == enabled) return;
+        mHorizontalScrollEnabled = enabled;
+        mLeftColumn = 0;
+        mHorizontalScrollRemainder = 0.0f;
+        updateSize();
+        invalidate();
+    }
+
+    public boolean isHorizontalScrollEnabled() {
+        return mHorizontalScrollEnabled;
+    }
+
+    public int getLeftColumn() {
+        return mLeftColumn;
+    }
+
+    public void setLeftColumn(int leftColumn) {
+        int newLeft = Math.max(0, Math.min(getMaxLeftColumn(), leftColumn));
+        if (newLeft != mLeftColumn) {
+            mLeftColumn = newLeft;
+            invalidate();
         }
     }
 
@@ -1022,7 +1127,12 @@ public final class TerminalView extends View {
         if (viewWidth == 0 || viewHeight == 0 || mTermSession == null) return;
 
         // Set to 80 and 24 if you want to enable vttest.
-        int newColumns = Math.max(4, (int) (viewWidth / mRenderer.mFontWidth));
+        int visibleColumns = Math.max(4, (int) (viewWidth / mRenderer.mFontWidth));
+        int newColumns = visibleColumns;
+        if (mHorizontalScrollEnabled) {
+            newColumns = Math.max(HORIZONTAL_SCROLL_MIN_COLUMNS, visibleColumns + HORIZONTAL_SCROLL_EXTRA_COLUMNS);
+            newColumns = Math.max(newColumns, visibleColumns);
+        }
         int newRows = Math.max(4, (viewHeight - mRenderer.mFontLineSpacingAndAscent) / mRenderer.mFontLineSpacing);
 
         if (mEmulator == null || (newColumns != mEmulator.mColumns || newRows != mEmulator.mRows)) {
@@ -1035,6 +1145,7 @@ public final class TerminalView extends View {
                 mTerminalCursorBlinkerRunnable.setEmulator(mEmulator);
 
             mTopRow = 0;
+            if (mLeftColumn > getMaxLeftColumn()) mLeftColumn = getMaxLeftColumn();
             scrollTo(0, 0);
             invalidate();
         }
@@ -1051,7 +1162,10 @@ public final class TerminalView extends View {
                 mTextSelectionCursorController.getSelectors(sel);
             }
 
+            canvas.save();
+            canvas.translate(-mLeftColumn * mRenderer.mFontWidth, 0);
             mRenderer.render(mEmulator, canvas, mTopRow, sel[0], sel[1], sel[2], sel[3]);
+            canvas.restore();
 
             // render the text selection handles
             renderTextSelection();
@@ -1067,7 +1181,7 @@ public final class TerminalView extends View {
     }
 
     public int getCursorX(float x) {
-        return (int) (x / mRenderer.mFontWidth);
+        return (int) (x / mRenderer.mFontWidth) + mLeftColumn;
     }
 
     public int getCursorY(float y) {
@@ -1078,7 +1192,7 @@ public final class TerminalView extends View {
         if (cx > mEmulator.mColumns) {
             cx = mEmulator.mColumns;
         }
-        return Math.round(cx * mRenderer.mFontWidth);
+        return Math.round((cx - mLeftColumn) * mRenderer.mFontWidth);
     }
 
     public int getPointY(int cy) {

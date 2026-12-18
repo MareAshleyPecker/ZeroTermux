@@ -20,11 +20,11 @@ import com.rtugeek.android.colorseekbar.ColorSeekBar
 import com.termux.R
 import com.termux.shared.logger.Logger
 import com.termux.zerocore.activity.ImageActivity
-import com.termux.zerocore.ai.config.ZtBeautifyColorHelper
+import com.termux.zerocore.beautify.ZtBeautifyColorHelper
 import com.termux.zerocore.data.UsbFileData
 import com.termux.zerocore.ftp.utils.UserSetManage
 import com.termux.zerocore.url.FileUrl
-import com.termux.zerocore.ai.config.ZtBeautifyClearHelper
+import com.termux.zerocore.beautify.ZtBeautifyClearHelper
 import com.termux.zerocore.utils.FileIOUtils
 import java.io.File
 import java.io.FileInputStream
